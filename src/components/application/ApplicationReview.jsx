@@ -1,9 +1,4 @@
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { supabase } from "../../lib/supabase";
 import VideoPreviewModal from "./VideoPreviewModal";
@@ -12,6 +7,8 @@ import CandidatePhoto from "./CandidatePhoto";
 import {
   COMMITMENT_OPTIONS,
   COMPUTER_PROFICIENCY_OPTIONS,
+  VOCATIONAL_SKILL_OPTIONS,
+  VOCATIONAL_CHOICE_FIELDS,
   DOCUMENT_BUCKET,
   INTELLECTUAL_CLUB_OPTIONS,
   LEADER_CONTACT_AUTHORIZATION,
@@ -47,25 +44,20 @@ function human(value) {
     return String(value);
   }
 
-  return typeof value === "string" &&
-    value.trim()
+  return typeof value === "string" && value.trim()
     ? value
     : "Not provided";
 }
 
 function choiceLabel(value, options) {
   return (
-    options.find(
-      ([key]) => key === value
-    )?.[1] || human(value)
+    options.find(([key]) => key === value)?.[1] ||
+    human(value)
   );
 }
 
 function selectionLabels(value, options) {
-  if (
-    !Array.isArray(value) ||
-    !value.length
-  ) {
+  if (!Array.isArray(value) || !value.length) {
     return "Not provided";
   }
 
@@ -75,51 +67,39 @@ function selectionLabels(value, options) {
 }
 
 function hasRevisedAnswers(additional) {
-  // An old motivation answer may have been copied into
-  // personal_reflection. That alone must not change
+  // A migrated motivation answer alone must not change
   // the historical application layout.
   return (
     REFLECTION_QUESTIONS.some(
       ([key]) =>
         key !== "motivation" &&
-        typeof additional.personal_reflection?.[
-          key
-        ] === "string" &&
+        typeof additional.personal_reflection?.[key] ===
+          "string" &&
         additional.personal_reflection[key].trim()
     ) ||
     (
       Array.isArray(
-        additional.education
-          ?.computer_proficiency
+        additional.education?.computer_proficiency
       ) &&
-      additional.education.computer_proficiency
-        .length > 0
+      additional.education.computer_proficiency.length > 0
     ) ||
     (
       Array.isArray(
-        additional.activity_interests
-          ?.physical_clubs
+        additional.activity_interests?.physical_clubs
       ) &&
-      additional.activity_interests
-        .physical_clubs.length > 0
+      additional.activity_interests.physical_clubs.length > 0
     ) ||
     (
       Array.isArray(
-        additional.activity_interests
-          ?.intellectual_clubs
+        additional.activity_interests?.intellectual_clubs
       ) &&
-      additional.activity_interests
-        .intellectual_clubs.length > 0
+      additional.activity_interests.intellectual_clubs.length > 0
     ) ||
     Boolean(
-      additional.program_readiness
-        ?.participation_commitment ||
-        additional.declarations
-          ?.information_accurate ||
-        additional.missionary_service
-          ?.mission_president_email ||
-        additional.missionary_service
-          ?.certificate_status
+      additional.program_readiness?.participation_commitment ||
+        additional.declarations?.information_accurate ||
+        additional.missionary_service?.mission_president_email ||
+        additional.missionary_service?.certificate_status
     )
   );
 }
@@ -133,34 +113,20 @@ function buildReviewSections({
   units,
   legacy,
 }) {
-  const mission =
-    additional.missionary_service || {};
-
-  const education =
-    additional.education || {};
-
-  const readiness =
-    additional.program_readiness || {};
-
-  const reflection =
-    additional.personal_reflection || {};
-
-  const interests =
-    additional.activity_interests || {};
-
-  const declarations =
-    additional.declarations || {};
-
-  const skills =
-    additional.skills_interests || {};
+  const mission = additional.missionary_service || {};
+  const education = additional.education || {};
+  const readiness = additional.program_readiness || {};
+  const reflection = additional.personal_reflection || {};
+  const interests = additional.activity_interests || {};
+  const declarations = additional.declarations || {};
+  const skills = additional.skills_interests || {};
 
   const state = states.find(
     (item) => item.code === church.state_code
   );
 
   const origin = states.find(
-    (item) =>
-      item.code === personal.state_of_origin
+    (item) => item.code === personal.state_of_origin
   );
 
   const area = areas.find(
@@ -171,21 +137,13 @@ function buildReviewSections({
     (item) => item.id === church.unit_id
   );
 
-  const row = (
-    label,
-    value,
-    wide = false
-  ) => ({
+  const row = (label, value, wide = false) => ({
     label,
     value,
     wide,
   });
 
-  const documentRow = (
-    label,
-    file,
-    kind
-  ) => ({
+  const documentRow = (label, file, kind) => ({
     label,
     file,
     kind,
@@ -195,11 +153,7 @@ function buildReviewSections({
 
   const missionRows = [
     row("Mission", mission.mission_name),
-
-    row(
-      "Mission President",
-      mission.mission_president_name
-    ),
+    row("Mission President", mission.mission_president_name),
 
     ...(!legacy
       ? [
@@ -216,8 +170,7 @@ function buildReviewSections({
 
     ...(!legacy
       ? [
-          mission.certificate_status ===
-          "not_issued"
+          mission.certificate_status === "not_issued"
             ? row(
                 "Certificate of Mission Service Completion",
                 "My mission did not issue a certificate. Service verification is required.",
@@ -234,16 +187,10 @@ function buildReviewSections({
 
   const readinessRows = legacy
     ? [
-        row(
-          "Motivation",
-          readiness.motivation,
-          true
-        ),
+        row("Motivation", readiness.motivation, true),
         row(
           "Ready to move for the upcoming intake",
-          human(
-            readiness.willing_to_relocate
-          )
+          human(readiness.willing_to_relocate)
         ),
       ]
     : [
@@ -274,9 +221,7 @@ function buildReviewSections({
         row(
           "Preparedness for a structured, disciplined program",
           /^[1-5]$/.test(
-            String(
-              readiness.preparedness_rating
-            )
+            String(readiness.preparedness_rating)
           )
             ? `${readiness.preparedness_rating} / 5`
             : "Not provided"
@@ -284,24 +229,18 @@ function buildReviewSections({
 
         row(
           "Available to live on campus full-time for three months",
-          human(
-            readiness.willing_to_relocate
-          )
+          human(readiness.willing_to_relocate)
         ),
       ];
 
   readinessRows.push(
     row(
       "Accommodation needed",
-      human(
-        readiness.needs_accommodation
-      )
+      human(readiness.needs_accommodation)
     )
   );
 
-  if (
-    readiness.needs_accommodation === "yes"
-  ) {
+  if (readiness.needs_accommodation === "yes") {
     readinessRows.push(
       row(
         "Accommodation / support requested",
@@ -315,16 +254,12 @@ function buildReviewSections({
     readinessRows.push(
       row(
         "Information is accurate and complete",
-        human(
-          declarations.information_accurate
-        )
+        human(declarations.information_accurate)
       ),
 
       row(
         "Parent / guardian has approved the application",
-        human(
-          declarations.guardian_approval
-        )
+        human(declarations.guardian_approval)
       ),
 
       documentRow(
@@ -335,9 +270,7 @@ function buildReviewSections({
 
       row(
         LEADER_CONTACT_AUTHORIZATION,
-        human(
-          declarations.leader_contact_authorized
-        ),
+        human(declarations.leader_contact_authorized),
         true
       )
     );
@@ -345,52 +278,30 @@ function buildReviewSections({
 
   return [
     [
-      row(
-        "Full name",
-        personal.full_name
-      ),
-      row(
-        "Gender",
-        human(personal.gender)
-      ),
-      row(
-        "Date of birth",
-        personal.date_of_birth
-      ),
-      row(
-        "Email",
-        personal.email
-      ),
-      row(
-        "WhatsApp",
-        personal.whatsapp
-      ),
-      row(
-        "Other phone contacts",
-        personal.other_phones
-      ),
+      row("Full name", personal.full_name),
+      row("Gender", human(personal.gender)),
+      row("Date of birth", personal.date_of_birth),
+      row("Email", personal.email),
+      row("WhatsApp", personal.whatsapp),
+      row("Other phone contacts", personal.other_phones),
       row(
         "State of origin",
-        origin?.name ||
-          personal.state_of_origin
+        origin?.name || personal.state_of_origin
       ),
     ],
 
     [
       row(
         "Church location state",
-        church.state_name ||
-          state?.name
+        church.state_name || state?.name
       ),
       row(
         "Stake / District",
-        church.area_name ||
-          area?.name
+        church.area_name || area?.name
       ),
       row(
         "Ward / Branch",
-        church.unit_name ||
-          unit?.name
+        church.unit_name || unit?.name
       ),
       row(
         "Stake / District President",
@@ -428,45 +339,59 @@ function buildReviewSections({
         ).map(([key, label]) =>
           row(
             label,
-            choiceLabel(
-              skills[key],
-              SKILL_RATINGS
-            )
+            choiceLabel(skills[key], SKILL_RATINGS)
           )
         )
       : REFLECTION_QUESTIONS.map(
-          ([key, label]) =>
-            row(
-              label,
-              reflection[key],
-              true
-            )
+          ([key, label], questionIndex) => ({
+            ...row(label, reflection[key], true),
+            questionNumber: questionIndex + 1,
+          })
         ),
 
     [
       row(
         "Current BYU-Pathway Worldwide student",
-        human(
-          education.current_student
-        )
+        human(education.current_student)
       ),
 
       row(
         "Planning to enroll in the coming block",
         education.current_student === "no"
           ? "N/A"
-          : human(
-              education.next_session
-            )
+          : human(education.next_session)
       ),
 
       ...(!legacy
         ? [
             row(
+              "Willing to pause BYU-Pathway Worldwide studies if selected",
+              education.current_student === "no"
+                ? "N/A"
+                : human(education.willing_to_pause_pathway),
+              true
+            ),
+            ...VOCATIONAL_CHOICE_FIELDS.map(([key, label]) =>
+              row(
+                "Vocational skill — " + label,
+                choiceLabel(
+                  education[key],
+                  VOCATIONAL_SKILL_OPTIONS
+                )
+              )
+            ),
+
+            row(
               "Computer proficiency",
               selectionLabels(
                 education.computer_proficiency,
-                COMPUTER_PROFICIENCY_OPTIONS
+                [
+                  ...COMPUTER_PROFICIENCY_OPTIONS,
+                  [
+                    "pathway_pc101_103",
+                    "I have completed BYU-Pathway courses PC101–PC103",
+                  ],
+                ]
               ),
               true
             ),
@@ -479,9 +404,7 @@ function buildReviewSections({
     [
       {
         label: "Video presentation link",
-        value:
-          additional.video_presentation
-            ?.video_url,
+        value: additional.video_presentation?.video_url,
         type: "video",
         wide: true,
       },
@@ -489,36 +412,24 @@ function buildReviewSections({
   ];
 }
 
-function DocumentDownload({
-  file,
-  kind,
-  label,
-}) {
+function DocumentDownload({ file, kind, label }) {
   const mountedRef = useRef(false);
   const busyRef = useRef(false);
   const urlRef = useRef(null);
   const timerRef = useRef(null);
 
-  const [loading, setLoading] =
-    useState(false);
-
-  const [error, setError] =
-    useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     mountedRef.current = true;
 
     return () => {
       mountedRef.current = false;
-
-      window.clearTimeout(
-        timerRef.current
-      );
+      window.clearTimeout(timerRef.current);
 
       if (urlRef.current) {
-        URL.revokeObjectURL(
-          urlRef.current
-        );
+        URL.revokeObjectURL(urlRef.current);
       }
     };
   }, []);
@@ -526,10 +437,7 @@ function DocumentDownload({
   async function download() {
     if (
       busyRef.current ||
-      !isUploadedDocument(
-        file,
-        kind
-      )
+      !isUploadedDocument(file, kind)
     ) {
       return;
     }
@@ -554,14 +462,10 @@ function DocumentDownload({
         return;
       }
 
-      const url =
-        URL.createObjectURL(data);
-
+      const url = URL.createObjectURL(data);
       urlRef.current = url;
 
-      const link =
-        document.createElement("a");
-
+      const link = document.createElement("a");
       link.href = url;
       link.download = file.file_name;
 
@@ -569,16 +473,13 @@ function DocumentDownload({
       link.click();
       link.remove();
 
-      timerRef.current =
-        window.setTimeout(() => {
-          URL.revokeObjectURL(url);
+      timerRef.current = window.setTimeout(() => {
+        URL.revokeObjectURL(url);
 
-          if (
-            urlRef.current === url
-          ) {
-            urlRef.current = null;
-          }
-        }, 1000);
+        if (urlRef.current === url) {
+          urlRef.current = null;
+        }
+      }, 1000);
     } catch (err) {
       if (mountedRef.current) {
         setError(
@@ -595,17 +496,13 @@ function DocumentDownload({
     }
   }
 
-  if (
-    !isUploadedDocument(file, kind)
-  ) {
+  if (!isUploadedDocument(file, kind)) {
     return <span>Not provided</span>;
   }
 
   return (
     <div className="space-y-2">
-      <p className="break-words">
-        {file.file_name}
-      </p>
+      <p className="break-words">{file.file_name}</p>
 
       <button
         type="button"
@@ -647,24 +544,13 @@ export default function ApplicationReview({
   applicationVersion,
 }) {
   const sectionPrefix = useId();
+  const submittingRef = useRef(false);
 
-  const submittingRef =
-    useRef(false);
+  const [confirmedSnapshot, setConfirmedSnapshot] =
+    useState(null);
 
-  const [
-    confirmedSnapshot,
-    setConfirmedSnapshot,
-  ] = useState(null);
-
-  const [
-    submitError,
-    setSubmitError,
-  ] = useState("");
-
-  const [
-    sending,
-    setSending,
-  ] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [sending, setSending] = useState(false);
 
   const snapshot = JSON.stringify({
     personal,
@@ -673,9 +559,7 @@ export default function ApplicationReview({
   });
 
   // Editing an answer invalidates the previous declaration.
-  const declared =
-    confirmedSnapshot === snapshot;
-
+  const declared = confirmedSnapshot === snapshot;
   const working = busy || sending;
 
   const legacy =
@@ -688,20 +572,17 @@ export default function ApplicationReview({
       )
     );
 
-  const titles = legacy
-    ? LEGACY_TITLES
-    : STEP_TITLES;
+  const titles = legacy ? LEGACY_TITLES : STEP_TITLES;
 
-  const sections =
-    buildReviewSections({
-      personal,
-      church,
-      additional,
-      states,
-      areas,
-      units,
-      legacy,
-    });
+  const sections = buildReviewSections({
+    personal,
+    church,
+    additional,
+    states,
+    areas,
+    units,
+    legacy,
+  });
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -736,26 +617,22 @@ export default function ApplicationReview({
     <div className="space-y-5">
       {!readOnly && (
         <p className="rounded-2xl border border-green-200 bg-green-50 p-5 text-sm leading-7 text-green-900">
-          Please check every section. You can
-          edit your answers before submitting.
-          After submission, your answers will
-          be locked.
+          Please check every section. You can edit your answers
+          before submitting. After submission, your answers
+          will be locked.
         </p>
       )}
 
       {legacy && (
         <p className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
-          This application was submitted using
-          the earlier form. Its original
-          questions and answers are shown
-          below.
+          This application was submitted using the earlier form.
+          Its original questions and answers are shown below.
         </p>
       )}
 
       {sections.map((rows, index) => {
         const showPhoto =
-          index === 0 &&
-          Boolean(submissionId);
+          index === 0 && Boolean(submissionId);
 
         const headingId =
           `${sectionPrefix}-section-${index}`;
@@ -771,8 +648,7 @@ export default function ApplicationReview({
                 id={headingId}
                 className="text-lg font-semibold text-green-900"
               >
-                {index + 1}.{" "}
-                {titles[index]}
+                {index + 1}. {titles[index]}
               </h2>
 
               {!readOnly && (
@@ -780,12 +656,9 @@ export default function ApplicationReview({
                   type="button"
                   disabled={
                     working ||
-                    typeof onEdit !==
-                      "function"
+                    typeof onEdit !== "function"
                   }
-                  onClick={() =>
-                    onEdit(index + 1)
-                  }
+                  onClick={() => onEdit(index + 1)}
                   aria-label={`Edit ${titles[index]}`}
                   className="rounded px-2 py-1 text-sm font-semibold text-green-800 underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-green-800 disabled:opacity-50"
                 >
@@ -807,32 +680,32 @@ export default function ApplicationReview({
                     <div
                       key={row.label}
                       className={`min-w-0 ${
-                        row.wide
-                          ? "sm:col-span-2"
-                          : ""
+                        row.wide ? "sm:col-span-2" : ""
                       }`}
                     >
-                      <dt className="text-xs font-semibold leading-6 text-slate-500">
+                      <dt
+                        className={
+                          row.questionNumber
+                            ? "text-sm font-bold leading-7 text-slate-900"
+                            : "text-xs font-semibold leading-6 text-slate-500"
+                        }
+                      >
+                        {row.questionNumber
+                          ? `${row.questionNumber}. `
+                          : ""}
                         {row.label}
                       </dt>
 
                       <dd className="mt-1 whitespace-pre-wrap break-words text-sm leading-7 text-slate-800">
-                        {row.type ===
-                        "document" ? (
+                        {row.type === "document" ? (
                           <DocumentDownload
-                            key={
-                              row.file?.path ||
-                              row.kind
-                            }
+                            key={row.file?.path || row.kind}
                             file={row.file}
                             kind={row.kind}
                             label={row.label}
                           />
-                        ) : row.type ===
-                            "video" &&
-                          isValidVideoUrl(
-                            row.value
-                          ) ? (
+                        ) : row.type === "video" &&
+                          isValidVideoUrl(row.value) ? (
                           <VideoPreviewModal
                             url={row.value.trim()}
                             title="Candidate video presentation"
@@ -846,9 +719,7 @@ export default function ApplicationReview({
                   ))
                 ) : (
                   <div>
-                    <dt className="sr-only">
-                      Skills
-                    </dt>
+                    <dt className="sr-only">Skills</dt>
 
                     <dd className="text-sm text-slate-500">
                       No skill areas selected.
@@ -860,13 +731,8 @@ export default function ApplicationReview({
               {showPhoto && (
                 <div className="order-first xl:order-none">
                   <CandidatePhoto
-                    submissionId={
-                      submissionId
-                    }
-                    name={
-                      personal.full_name ||
-                      "Candidate"
-                    }
+                    submissionId={submissionId}
+                    name={personal.full_name || "Candidate"}
                   />
                 </div>
               )}
@@ -893,21 +759,17 @@ export default function ApplicationReview({
                 checked={declared}
                 onChange={(event) =>
                   setConfirmedSnapshot(
-                    event.target.checked
-                      ? snapshot
-                      : null
+                    event.target.checked ? snapshot : null
                   )
                 }
                 className="mt-1.5 h-5 w-5 shrink-0 accent-green-900"
               />
 
               <span>
-                I confirm that my answers are
-                accurate to the best of my
-                knowledge and that my personal
-                responses are written in my
-                own words. I understand that
-                submitting an application does
+                I confirm that my answers are accurate to the
+                best of my knowledge and that my personal
+                responses are written in my own words. I
+                understand that submitting an application does
                 not guarantee admission.
               </span>
             </label>
@@ -928,11 +790,7 @@ export default function ApplicationReview({
                   working ||
                   typeof onEdit !== "function"
                 }
-                onClick={() =>
-                  onEdit(
-                    STEP_TITLES.length
-                  )
-                }
+                onClick={() => onEdit(STEP_TITLES.length)}
                 className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-green-900 disabled:opacity-50"
               >
                 ← Back to questions
@@ -943,8 +801,7 @@ export default function ApplicationReview({
                 disabled={
                   !declared ||
                   working ||
-                  typeof onSubmit !==
-                    "function"
+                  typeof onSubmit !== "function"
                 }
                 className="rounded-full bg-green-900 px-6 py-3 text-sm font-semibold text-white hover:bg-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >

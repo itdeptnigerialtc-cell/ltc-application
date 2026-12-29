@@ -1,8 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
-
 import { supabase } from "../../lib/supabase";
-
-import InterviewBookingSummary from "./InterviewBookingSummary";
+import InterviewAssessmentPanel from "./InterviewAssessmentPanel";
 
 const inputClass =
   "mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-green-800 focus:ring-2 focus:ring-green-800/15 disabled:bg-slate-100";
@@ -29,11 +27,10 @@ function linkIssue(type, value) {
   const patterns = {
     calendly:
       /^https:\/\/calendly\.com\/[A-Za-z0-9_-]+\/[A-Za-z0-9_/?=&.%+-]+$/,
-
     google_meet:
       /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}(\?[^\s#]*)?$/,
-
-    zoom: /^https:\/\/([A-Za-z0-9-]+\.)?zoom\.us\/(j|my)\/[^\s#]+$/,
+    zoom:
+      /^https:\/\/([A-Za-z0-9-]+\.)?zoom\.us\/(j|my)\/[^\s#]+$/,
   };
 
   if (!Object.hasOwn(TYPES, type)) {
@@ -89,7 +86,8 @@ function toWatInput(value) {
     hourCycle: "h23",
   }).formatToParts(date);
 
-  const part = (type) => parts.find((item) => item.type === type)?.value;
+  const part = (type) =>
+    parts.find((item) => item.type === type)?.value;
 
   return (
     `${part("year")}-${part("month")}-${part("day")}` +
@@ -104,7 +102,10 @@ function fromWatInput(value) {
 
   const date = new Date(`${value}:00+01:00`);
 
-  if (Number.isNaN(date.getTime()) || toWatInput(date) !== value) {
+  if (
+    Number.isNaN(date.getTime()) ||
+    toWatInput(date) !== value
+  ) {
     return null;
   }
 
@@ -132,7 +133,12 @@ export default function InterviewInvitationForm(props) {
     return null;
   }
 
-  return <InvitationEditor key={props.application.id} {...props} />;
+  return (
+    <InvitationEditor
+      key={props.application.id}
+      {...props}
+    />
+  );
 }
 
 function InvitationEditor({ application, role, onSaved }) {
@@ -141,38 +147,32 @@ function InvitationEditor({ application, role, onSaved }) {
   const busyRef = useRef(false);
 
   const [latest, setLatest] = useState(null);
-
   const [loading, setLoading] = useState(true);
-
   const [loadError, setLoadError] = useState("");
-
   const [retry, setRetry] = useState(0);
+
   const [type, setType] = useState("");
   const [url, setUrl] = useState("");
-
   const [appointment, setAppointment] = useState("");
-
   const [duration, setDuration] = useState("30");
-
   const [candidateMessage, setCandidateMessage] = useState("");
 
   const [dirty, setDirty] = useState(false);
-
   const [saving, setSaving] = useState(false);
-
   const [error, setError] = useState("");
-
   const [message, setMessage] = useState("");
 
   const staff = ["ltc_admin", "super_admin"].includes(role);
 
   const canShare =
-    role === "ltc_admin" && application.status === "awaiting_interview";
+    role === "ltc_admin" &&
+    application.status === "awaiting_interview";
 
   const timedMeeting = ["google_meet", "zoom"].includes(type);
 
   const candidateName =
-    application.answers?.personal_information?.full_name || "this candidate";
+    application.answers?.personal_information?.full_name ||
+    "this candidate";
 
   useEffect(() => {
     mountedRef.current = true;
@@ -193,15 +193,11 @@ function InvitationEditor({ application, role, onSaved }) {
         const { data, error: requestError } = await supabase
           .from("application_interview_invitations")
           .select(
-            "id, submission_id, link_type, invitation_url, appointment_at, duration_minutes, candidate_message, created_at",
+            "id, submission_id, link_type, invitation_url, appointment_at, duration_minutes, candidate_message, created_at"
           )
           .eq("submission_id", application.id)
-          .order("created_at", {
-            ascending: false,
-          })
-          .order("id", {
-            ascending: false,
-          })
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false })
           .limit(1)
           .maybeSingle();
 
@@ -214,11 +210,8 @@ function InvitationEditor({ application, role, onSaved }) {
         setLatest(data);
         setType(data?.link_type || "");
         setUrl(data?.invitation_url || "");
-
         setAppointment(toWatInput(data?.appointment_at));
-
         setDuration(String(data?.duration_minutes || 30));
-
         setCandidateMessage(data?.candidate_message || "");
 
         setDirty(false);
@@ -226,7 +219,9 @@ function InvitationEditor({ application, role, onSaved }) {
         setMessage("");
       } catch (err) {
         if (active) {
-          setLoadError(err?.message || "Unable to load interview details.");
+          setLoadError(
+            err?.message || "Unable to load interview details."
+          );
         }
       } finally {
         if (active) {
@@ -258,7 +253,7 @@ function InvitationEditor({ application, role, onSaved }) {
     if (
       dirty &&
       !window.confirm(
-        "Discard unsaved invitation changes and reload the latest details?",
+        "Discard unsaved invitation changes and reload the latest details?"
       )
     ) {
       return;
@@ -270,7 +265,12 @@ function InvitationEditor({ application, role, onSaved }) {
   async function share(event) {
     event.preventDefault();
 
-    if (busyRef.current || !canShare || loading) {
+    if (
+      busyRef.current ||
+      !canShare ||
+      loading ||
+      loadError
+    ) {
       return;
     }
 
@@ -281,28 +281,37 @@ function InvitationEditor({ application, role, onSaved }) {
       return;
     }
 
-    const scheduledAt = timedMeeting ? fromWatInput(appointment) : null;
+    const scheduledAt = timedMeeting
+      ? fromWatInput(appointment)
+      : null;
 
     const minutes = timedMeeting ? Number(duration) : null;
 
     if (
       timedMeeting &&
-      (!scheduledAt || new Date(scheduledAt).getTime() <= Date.now())
+      (!scheduledAt ||
+        new Date(scheduledAt).getTime() <= Date.now())
     ) {
-      setError("Choose a valid future interview date and time in WAT.");
+      setError(
+        "Choose a valid future interview date and time in WAT."
+      );
       return;
     }
 
     if (
       timedMeeting &&
-      (!Number.isInteger(minutes) || minutes < 5 || minutes > 180)
+      (!Number.isInteger(minutes) ||
+        minutes < 5 ||
+        minutes > 180)
     ) {
       setError("Enter a duration between 5 and 180 minutes.");
       return;
     }
 
     if (candidateMessage.trim().length > 2000) {
-      setError("Keep the candidate message within 2,000 characters.");
+      setError(
+        "Keep the candidate message within 2,000 characters."
+      );
       return;
     }
 
@@ -324,40 +333,40 @@ function InvitationEditor({ application, role, onSaved }) {
           p_duration_minutes: minutes,
           p_candidate_message: candidateMessage.trim(),
           p_expected_invitation_id: latest?.id || null,
-        },
+        }
       );
 
       if (saveError) throw saveError;
 
-      if (!data?.id || data.submission_id !== application.id) {
+      if (
+        !data?.id ||
+        data.submission_id !== application.id
+      ) {
         throw new Error(
-          "The invitation could not be confirmed. Reload the latest details before trying again.",
+          "The invitation could not be confirmed. Reload the latest details before trying again."
         );
       }
 
-      if (!mountedRef.current) {
-        return;
-      }
+      if (!mountedRef.current) return;
 
       receipt = data;
 
       setLatest(data);
+      setType(data.link_type);
       setUrl(data.invitation_url);
-
+      setDuration(String(data.duration_minutes || 30));
       setAppointment(toWatInput(data.appointment_at));
-
-      setCandidateMessage(data.candidate_message);
-
+      setCandidateMessage(data.candidate_message || "");
       setDirty(false);
 
       setMessage(
-        "Interview invitation shared successfully. No email has been sent.",
+        "Interview invitation shared successfully. No email has been sent."
       );
     } catch (err) {
       if (mountedRef.current) {
         setError(
           err?.message ||
-            "Unable to share the invitation. Your entries remain on this page.",
+            "Unable to share the invitation. Your entries remain on this page."
         );
       }
     } finally {
@@ -374,7 +383,7 @@ function InvitationEditor({ application, role, onSaved }) {
       } catch {
         if (mountedRef.current) {
           setMessage(
-            "The invitation was shared. Refresh the application to see the latest details.",
+            "The invitation was shared. Refresh the application to see the latest details."
           );
         }
       }
@@ -417,7 +426,10 @@ function InvitationEditor({ application, role, onSaved }) {
       </div>
 
       {loading ? (
-        <p role="status" className="mt-5 text-sm text-slate-500">
+        <p
+          role="status"
+          className="mt-5 text-sm text-slate-500"
+        >
           Loading interview details...
         </p>
       ) : loadError ? (
@@ -429,11 +441,16 @@ function InvitationEditor({ application, role, onSaved }) {
         </p>
       ) : (
         <>
-          <InterviewBookingSummary
-            submissionId={application.id}
-            role={role}
-            refreshKey={`${latest?.id || "none"}:${retry}`}
-          />
+          {latest?.link_type === "calendly" && (
+            <p className="mt-5 rounded-xl bg-green-50 p-4 text-sm leading-7 text-green-900">
+              Candidates book through Calendly and receive
+              its normal confirmation emails. Check Calendly
+              for appointment details. Record attendance,
+              interview comments and the admission decision
+              in the assessment panel below.
+            </p>
+          )}
+
           {latest ? (
             <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
               <h3 className="text-sm font-semibold text-green-900">
@@ -442,34 +459,47 @@ function InvitationEditor({ application, role, onSaved }) {
 
               <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
                 <div>
-                  <dt className="text-slate-500">Link type</dt>
+                  <dt className="text-slate-500">
+                    Link type
+                  </dt>
 
                   <dd className="mt-1 font-medium">
-                    {TYPES[latest.link_type]?.label || latest.link_type}
+                    {TYPES[latest.link_type]?.label ||
+                      latest.link_type}
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="text-slate-500">Interview time</dt>
+                  <dt className="text-slate-500">
+                    Interview time
+                  </dt>
 
                   <dd className="mt-1">
                     {latest.link_type === "calendly"
                       ? "Candidate chooses a slot using Calendly"
-                      : formatAppointment(latest.appointment_at)}
+                      : formatAppointment(
+                          latest.appointment_at
+                        )}
                   </dd>
                 </div>
 
                 {latest.duration_minutes && (
                   <div>
-                    <dt className="text-slate-500">Duration</dt>
+                    <dt className="text-slate-500">
+                      Duration
+                    </dt>
 
-                    <dd className="mt-1">{latest.duration_minutes} minutes</dd>
+                    <dd className="mt-1">
+                      {latest.duration_minutes} minutes
+                    </dd>
                   </div>
                 )}
 
                 {latest.candidate_message && (
                   <div className="sm:col-span-2">
-                    <dt className="text-slate-500">Message to candidate</dt>
+                    <dt className="text-slate-500">
+                      Message to candidate
+                    </dt>
 
                     <dd className="mt-1 whitespace-pre-wrap break-words leading-7">
                       {latest.candidate_message}
@@ -478,7 +508,10 @@ function InvitationEditor({ application, role, onSaved }) {
                 )}
               </dl>
 
-              {!linkIssue(latest.link_type, latest.invitation_url) && (
+              {!linkIssue(
+                latest.link_type,
+                latest.invitation_url
+              ) && (
                 <a
                   href={latest.invitation_url}
                   target="_blank"
@@ -497,13 +530,13 @@ function InvitationEditor({ application, role, onSaved }) {
 
           {role === "super_admin" ? (
             <p className="mt-5 text-sm leading-7 text-slate-500">
-              You can view interview details. Admissions manages interview
-              invitations.
+              You can view interview details. Admissions
+              manages interview invitations.
             </p>
           ) : !canShare ? (
             <p className="mt-5 rounded-xl bg-amber-50 p-4 text-sm leading-7 text-amber-900">
-              Interview invitations can be shared when the application status is
-              Awaiting interview.
+              Interview invitations can be shared when the
+              application status is Awaiting interview.
             </p>
           ) : (
             <form
@@ -511,7 +544,10 @@ function InvitationEditor({ application, role, onSaved }) {
               aria-busy={saving}
               className="mt-6 border-t border-slate-200 pt-6"
             >
-              <fieldset disabled={saving} className="space-y-5">
+              <fieldset
+                disabled={saving}
+                className="space-y-5"
+              >
                 <legend className="sr-only">
                   Prepare interview invitation
                 </legend>
@@ -522,7 +558,10 @@ function InvitationEditor({ application, role, onSaved }) {
                     className="text-sm font-semibold text-slate-700"
                   >
                     Link type{" "}
-                    <span aria-hidden="true" className="text-red-600">
+                    <span
+                      aria-hidden="true"
+                      className="text-red-600"
+                    >
                       *
                     </span>
                   </label>
@@ -535,7 +574,9 @@ function InvitationEditor({ application, role, onSaved }) {
                       setType(event.target.value);
                       setUrl("");
 
-                      if (event.target.value === "calendly") {
+                      if (
+                        event.target.value === "calendly"
+                      ) {
                         setAppointment("");
                       }
 
@@ -543,13 +584,17 @@ function InvitationEditor({ application, role, onSaved }) {
                     }}
                     className={inputClass}
                   >
-                    <option value="">Choose a link type</option>
+                    <option value="">
+                      Choose a link type
+                    </option>
 
-                    {Object.entries(TYPES).map(([key, item]) => (
-                      <option key={key} value={key}>
-                        {item.label}
-                      </option>
-                    ))}
+                    {Object.entries(TYPES).map(
+                      ([key, item]) => (
+                        <option key={key} value={key}>
+                          {item.label}
+                        </option>
+                      )
+                    )}
                   </select>
                 </div>
 
@@ -559,7 +604,10 @@ function InvitationEditor({ application, role, onSaved }) {
                     className="text-sm font-semibold text-slate-700"
                   >
                     Booking / meeting link{" "}
-                    <span aria-hidden="true" className="text-red-600">
+                    <span
+                      aria-hidden="true"
+                      className="text-red-600"
+                    >
                       *
                     </span>
                   </label>
@@ -586,8 +634,11 @@ function InvitationEditor({ application, role, onSaved }) {
 
                 {type === "calendly" && (
                   <p className="rounded-xl bg-green-50 p-4 text-sm leading-7 text-green-900">
-                    The candidate will choose a day and time using this booking
-                    link. Sharing the link does not confirm an appointment.
+                    The candidate will choose a day and time
+                    in Calendly and receive its confirmation
+                    email. Appointment details are managed
+                    in Calendly; attendance is recorded
+                    separately below.
                   </p>
                 )}
 
@@ -599,7 +650,10 @@ function InvitationEditor({ application, role, onSaved }) {
                         className="text-sm font-semibold text-slate-700"
                       >
                         Interview date and time (WAT){" "}
-                        <span aria-hidden="true" className="text-red-600">
+                        <span
+                          aria-hidden="true"
+                          className="text-red-600"
+                        >
                           *
                         </span>
                       </label>
@@ -612,7 +666,9 @@ function InvitationEditor({ application, role, onSaved }) {
                         min={toWatInput(new Date())}
                         aria-describedby={`${id}-timezone`}
                         onChange={(event) => {
-                          setAppointment(event.target.value);
+                          setAppointment(
+                            event.target.value
+                          );
                           changed();
                         }}
                         className={inputClass}
@@ -622,7 +678,8 @@ function InvitationEditor({ application, role, onSaved }) {
                         id={`${id}-timezone`}
                         className="mt-2 text-xs leading-6 text-slate-500"
                       >
-                        Enter Nigeria time: West Africa Time, UTC+1.
+                        Enter Nigeria time: West Africa
+                        Time, UTC+1.
                       </p>
                     </div>
 
@@ -632,7 +689,10 @@ function InvitationEditor({ application, role, onSaved }) {
                         className="text-sm font-semibold text-slate-700"
                       >
                         Duration in minutes{" "}
-                        <span aria-hidden="true" className="text-red-600">
+                        <span
+                          aria-hidden="true"
+                          className="text-red-600"
+                        >
                           *
                         </span>
                       </label>
@@ -646,7 +706,9 @@ function InvitationEditor({ application, role, onSaved }) {
                         step={1}
                         value={duration}
                         onChange={(event) => {
-                          setDuration(event.target.value);
+                          setDuration(
+                            event.target.value
+                          );
                           changed();
                         }}
                         className={inputClass}
@@ -670,7 +732,9 @@ function InvitationEditor({ application, role, onSaved }) {
                     value={candidateMessage}
                     placeholder="Add interview instructions or preparation details."
                     onChange={(event) => {
-                      setCandidateMessage(event.target.value);
+                      setCandidateMessage(
+                        event.target.value
+                      );
                       changed();
                     }}
                     className={inputClass}
@@ -705,7 +769,9 @@ function InvitationEditor({ application, role, onSaved }) {
 
                   <button
                     type="submit"
-                    disabled={saving || !type || !url.trim()}
+                    disabled={
+                      saving || !type || !url.trim()
+                    }
                     className="rounded-full bg-green-900 px-6 py-3 text-sm font-semibold text-white hover:bg-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 focus-visible:ring-offset-2 disabled:opacity-50"
                   >
                     {saving
@@ -718,14 +784,20 @@ function InvitationEditor({ application, role, onSaved }) {
               </fieldset>
 
               <p className="mt-4 text-xs leading-6 text-slate-500">
-                This shares the invitation through the applicant portal. No
-                email is sent. Updating an invitation keeps the previous details
-                in history.
+                This shares the invitation through the
+                applicant portal. No email is sent.
+                Updating an invitation keeps the previous
+                details in history.
               </p>
             </form>
           )}
         </>
       )}
+
+      <InterviewAssessmentPanel
+        submissionId={application.id}
+        role={role}
+      />
     </section>
   );
 }

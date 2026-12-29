@@ -3,7 +3,7 @@ export const STEP_TITLES = [
   "Church membership & leadership",
   "Missionary service & languages",
   "Personal reflection & goals",
-  "Education & computer proficiency",
+  "Education, vocational interests & computer proficiency",
   "Clubs, commitment & consent",
   "Video presentation",
 ];
@@ -42,23 +42,26 @@ export const REFLECTION_QUESTIONS = [
   ],
 ];
 
+export const VOCATIONAL_SKILL_OPTIONS = [
+  ["barbing_and_dreadlocks", "Barbing and Dreadlocks"],
+  ["hairdressing", "Hairdressing"],
+  ["fashion_designing", "Fashion Designing"],
+  [
+    "solar_installation_and_maintenance",
+    "Solar Installation and Maintenance",
+  ],
+];
+
+export const VOCATIONAL_CHOICE_FIELDS = [
+  ["vocational_first_choice", "First Choice"],
+  ["vocational_second_choice", "Second Choice"],
+  ["vocational_third_choice", "Third Choice"],
+];
+
 export const COMPUTER_PROFICIENCY_OPTIONS = [
-  [
-    "limited_skills",
-    "No or limited computer skills",
-  ],
-  [
-    "typing_15_wpm",
-    "I can type at least 15 words per minute",
-  ],
-  [
-    "pathway_pc101_103",
-    "I have completed BYU-Pathway courses PC101–PC103",
-  ],
-  [
-    "computer_training",
-    "I have taken computer training classes",
-  ],
+  ["limited_skills", "No or limited computer skills"],
+  ["typing_15_wpm", "I can type at least 15 words per minute"],
+  ["computer_training", "I have taken computer training classes"],
   [
     "google_workspace",
     "I am comfortable using Google Workspace, including Docs and Sheets",
@@ -77,10 +80,7 @@ export const INTELLECTUAL_CLUB_OPTIONS = [
   ["jet", "JET Club"],
   ["scripture", "Scripture Club"],
   ["art_and_craft", "Art and Craft Club"],
-  [
-    "music_and_performing_arts",
-    "Music and Performing Arts Club",
-  ],
+  ["music_and_performing_arts", "Music and Performing Arts Club"],
   ["public_speaking", "Public Speaking Club"],
 ];
 
@@ -95,21 +95,29 @@ export const CERTIFICATE_STATUS_OPTIONS = [
     "uploaded",
     "I will upload my Certificate of Mission Service Completion",
   ],
-  [
-    "not_issued",
-    "My mission did not issue a certificate",
-  ],
+  ["not_issued", "My mission did not issue a certificate"],
 ];
 
 export const LEADER_CONTACT_AUTHORIZATION =
   "For evaluation and recommendation purposes, I authorize the LTC Admissions Team to contact my Bishop / Branch President, Stake / District President, and former Mission President.";
 
-// The private bucket and its policies will be created
-// during the Supabase update.
 export const DOCUMENT_BUCKET = "application-documents";
-
 export const MAX_DOCUMENT_SIZE = 5 * 1024 * 1024;
+
 export const MAX_REFLECTION_LENGTH = 5000;
+export const MIN_REFLECTION_WORDS = 150;
+
+export function countReflectionWords(value) {
+  if (typeof value !== "string" || !value.trim()) {
+    return 0;
+  }
+
+  return value
+    .trim()
+    .split(/\s+/u)
+    .filter((word) => /[\p{L}\p{N}]/u.test(word))
+    .length;
+}
 
 export const DOCUMENT_MIME_TYPES = [
   "application/pdf",
@@ -117,9 +125,7 @@ export const DOCUMENT_MIME_TYPES = [
   "image/png",
 ];
 
-// Legacy exports support existing review components and
-// historical answers. The revised form will not display
-// or validate practical skills questions.
+// Retained for historical applications and older components.
 export const SKILL_AREAS = [
   ["carpentry", "Carpentry"],
   ["masonry", "Masonry"],
@@ -143,10 +149,7 @@ export const SKILL_RATINGS = [
     "some_experience",
     "Little experience, looking for opportunity to improve",
   ],
-  [
-    "expert",
-    "An expert and can teach others",
-  ],
+  ["expert", "An expert and can teach others"],
 ];
 
 export function newAdditionalAnswers() {
@@ -169,6 +172,10 @@ export function newAdditionalAnswers() {
     education: {
       current_student: "",
       next_session: "",
+      willing_to_pause_pathway: "",
+      vocational_first_choice: "",
+      vocational_second_choice: "",
+      vocational_third_choice: "",
       computer_proficiency: [],
     },
 
@@ -196,12 +203,8 @@ export function newAdditionalAnswers() {
       video_url: "",
     },
 
-    // Retained for historical records and older components.
     skills_interests: Object.fromEntries(
-      SKILL_AREAS.map(([key]) => [
-        key,
-        "not_selected",
-      ])
+      SKILL_AREAS.map(([key]) => [key, "not_selected"])
     ),
   };
 }
@@ -215,18 +218,14 @@ function isObject(value) {
 }
 
 function text(value) {
-  return typeof value === "string"
-    ? value.trim()
-    : "";
+  return typeof value === "string" ? value.trim() : "";
 }
 
 function validEmail(value) {
   return (
     typeof value === "string" &&
     value.length <= 254 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-      value.trim()
-    )
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
   );
 }
 
@@ -261,25 +260,16 @@ export function restoreAdditionalAnswers(draft) {
   const defaults = newAdditionalAnswers();
 
   const restored = Object.fromEntries(
-    Object.entries(defaults).map(
-      ([section, values]) => [
-        section,
-        {
-          ...values,
-          ...(isObject(draft?.[section])
-            ? draft[section]
-            : {}),
-        },
-      ]
-    )
+    Object.entries(defaults).map(([section, values]) => [
+      section,
+      {
+        ...values,
+        ...(isObject(draft?.[section]) ? draft[section] : {}),
+      },
+    ])
   );
 
-  // Copy the previous motivation answer only when the
-  // new reflection field does not already exist.
-  // An intentionally cleared new response stays empty.
-  const savedReflection = isObject(
-    draft?.personal_reflection
-  )
+  const savedReflection = isObject(draft?.personal_reflection)
     ? draft.personal_reflection
     : {};
 
@@ -288,17 +278,15 @@ export function restoreAdditionalAnswers(draft) {
       savedReflection,
       "motivation"
     ) &&
-    typeof draft?.program_readiness?.motivation ===
-      "string"
+    typeof draft?.program_readiness?.motivation === "string"
   ) {
     restored.personal_reflection.motivation =
       draft.program_readiness.motivation;
   }
 
-  if (
-    restored.education.current_student === "no"
-  ) {
+  if (restored.education.current_student === "no") {
     restored.education.next_session = "N/A";
+    restored.education.willing_to_pause_pathway = "N/A";
   }
 
   return restored;
@@ -315,12 +303,9 @@ export function updateAdditionalAnswer(
     [name]: value,
   };
 
-  if (
-    section === "education" &&
-    name === "current_student"
-  ) {
-    next.next_session =
-      value === "no" ? "N/A" : "";
+  if (section === "education" && name === "current_student") {
+    next.next_session = value === "no" ? "N/A" : "";
+    next.willing_to_pause_pathway = value === "no" ? "N/A" : "";
   }
 
   if (
@@ -341,14 +326,10 @@ export function updateAdditionalAnswer(
     const selected = addedLimited
       ? ["limited_skills"]
       : value.length > 1
-        ? value.filter(
-            (item) => item !== "limited_skills"
-          )
+        ? value.filter((item) => item !== "limited_skills")
         : value;
 
-    next.computer_proficiency = [
-      ...new Set(selected),
-    ];
+    next.computer_proficiency = [...new Set(selected)];
   }
 
   if (
@@ -359,8 +340,6 @@ export function updateAdditionalAnswer(
     next.accommodation_details = "";
   }
 
-  // Preserve document references when answers change.
-  // The upload component handles replacing stored files.
   return {
     ...current,
     [section]: next,
@@ -374,17 +353,13 @@ export function toggleAdditionalChoice(
   option,
   checked
 ) {
-  const previous = Array.isArray(
-    current[section]?.[name]
-  )
+  const previous = Array.isArray(current[section]?.[name])
     ? current[section][name]
     : [];
 
   const values = checked
     ? [...new Set([...previous, option])]
-    : previous.filter(
-        (item) => item !== option
-      );
+    : previous.filter((item) => item !== option);
 
   return updateAdditionalAnswer(
     current,
@@ -399,9 +374,7 @@ export function validateDocumentFile(file) {
     return "Choose a file to upload.";
   }
 
-  if (
-    !DOCUMENT_MIME_TYPES.includes(file.type)
-  ) {
+  if (!DOCUMENT_MIME_TYPES.includes(file.type)) {
     return "Choose a PDF, JPG, or PNG file.";
   }
 
@@ -416,30 +389,12 @@ export function validateDocumentFile(file) {
   return "";
 }
 
-// Document metadata format:
-//
-// {
-//   path: "USER_UUID/mission_certificate/FILE_UUID.pdf",
-//   file_name: "mission-certificate.pdf",
-//   mime_type: "application/pdf",
-//   size: 12345
-// }
-//
-// For parent/guardian consent, the middle folder is
-// guardian_consent.
-//
-// This checks metadata only. Supabase must also verify
-// ownership, file existence, and access permissions.
-export function isUploadedDocument(
-  document,
-  kind
-) {
+// Checks metadata. Supabase must also enforce ownership,
+// file existence, and access permissions.
+export function isUploadedDocument(document, kind) {
   if (
     !isObject(document) ||
-    ![
-      "mission_certificate",
-      "guardian_consent",
-    ].includes(kind)
+    !["mission_certificate", "guardian_consent"].includes(kind)
   ) {
     return false;
   }
@@ -451,11 +406,7 @@ export function isUploadedDocument(
     return false;
   }
 
-  if (
-    !DOCUMENT_MIME_TYPES.includes(
-      document.mime_type
-    )
-  ) {
+  if (!DOCUMENT_MIME_TYPES.includes(document.mime_type)) {
     return false;
   }
 
@@ -467,9 +418,7 @@ export function isUploadedDocument(
     return false;
   }
 
-  if (
-    typeof document.path !== "string"
-  ) {
+  if (typeof document.path !== "string") {
     return false;
   }
 
@@ -497,11 +446,7 @@ export function isValidVideoUrl(value) {
 
     const raw = value.trim();
 
-    if (
-      !raw ||
-      raw.length > 2048 ||
-      /\s/.test(raw)
-    ) {
+    if (!raw || raw.length > 2048 || /\s/.test(raw)) {
       return false;
     }
 
@@ -516,41 +461,26 @@ export function isValidVideoUrl(value) {
 
     return (
       url.protocol === "https:" &&
-      [
-        "loom.com",
-        "www.loom.com",
-      ].includes(url.hostname) &&
+      ["loom.com", "www.loom.com"].includes(url.hostname) &&
       !url.username &&
       !url.password &&
       !url.port &&
-      /^\/share\/[A-Za-z0-9_-]+\/?$/.test(
-        url.pathname
-      )
+      /^\/share\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)
     );
   } catch {
     return false;
   }
 }
 
-export function validateAdditionalStep(
-  step,
-  answers,
-  today
-) {
-  if (
-    step < 3 ||
-    step > STEP_TITLES.length
-  ) {
+export function validateAdditionalStep(step, answers, today) {
+  if (step < 3 || step > STEP_TITLES.length) {
     return "";
   }
 
-  const data = isObject(answers)
-    ? answers
-    : {};
+  const data = isObject(answers) ? answers : {};
 
   if (step === 3) {
-    const mission =
-      data.missionary_service || {};
+    const mission = data.missionary_service || {};
 
     if (
       !text(mission.mission_name) ||
@@ -560,11 +490,7 @@ export function validateAdditionalStep(
       return "Enter your mission name, Mission President’s name, and the languages you speak.";
     }
 
-    if (
-      !validEmail(
-        mission.mission_president_email
-      )
-    ) {
+    if (!validEmail(mission.mission_president_email)) {
       return "Enter a valid email address for your Mission President.";
     }
 
@@ -575,9 +501,7 @@ export function validateAdditionalStep(
       return "Enter valid mission start and end dates.";
     }
 
-    if (
-      mission.end_date < mission.start_date
-    ) {
+    if (mission.end_date < mission.start_date) {
       return "Your mission end date cannot be before its start date.";
     }
 
@@ -594,16 +518,14 @@ export function validateAdditionalStep(
 
     if (
       !CERTIFICATE_STATUS_OPTIONS.some(
-        ([key]) =>
-          key === mission.certificate_status
+        ([key]) => key === mission.certificate_status
       )
     ) {
       return "Upload your mission service certificate or indicate that your mission did not issue one.";
     }
 
     if (
-      mission.certificate_status ===
-        "uploaded" &&
+      mission.certificate_status === "uploaded" &&
       !isUploadedDocument(
         mission.certificate_document,
         "mission_certificate"
@@ -614,42 +536,35 @@ export function validateAdditionalStep(
   }
 
   if (step === 4) {
-    const reflection =
-      data.personal_reflection || {};
+    const reflection = data.personal_reflection || {};
 
-    for (
-      const [key, label] of REFLECTION_QUESTIONS
-    ) {
+    for (const [key, label] of REFLECTION_QUESTIONS) {
       if (!text(reflection[key])) {
         return `Please answer: ${label}`;
       }
 
-      if (
-        reflection[key].length >
-        MAX_REFLECTION_LENGTH
-      ) {
+      const wordCount = countReflectionWords(reflection[key]);
+
+      if (wordCount < MIN_REFLECTION_WORDS) {
+        return `Write at least ${MIN_REFLECTION_WORDS} words for: ${label} You have ${wordCount} words; add ${MIN_REFLECTION_WORDS - wordCount} more.`;
+      }
+
+      if (reflection[key].length > MAX_REFLECTION_LENGTH) {
         return `Keep this response within ${MAX_REFLECTION_LENGTH} characters: ${label}`;
       }
     }
   }
 
   if (step === 5) {
-    const education =
-      data.education || {};
+    const education = data.education || {};
 
-    if (
-      !["yes", "no"].includes(
-        education.current_student
-      )
-    ) {
+    if (!["yes", "no"].includes(education.current_student)) {
       return "Please tell us whether you are a current BYU-Pathway Worldwide student.";
     }
 
     if (
       education.current_student === "yes" &&
-      !["yes", "no"].includes(
-        education.next_session
-      )
+      !["yes", "no"].includes(education.next_session)
     ) {
       return "Please answer whether you plan to enroll in the coming BYU-Pathway Worldwide block.";
     }
@@ -662,8 +577,43 @@ export function validateAdditionalStep(
     }
 
     if (
+      education.current_student === "yes" &&
+      !["yes", "no"].includes(education.willing_to_pause_pathway)
+    ) {
+      return "Please tell us whether you would be willing to pause your BYU-Pathway Worldwide studies if selected for the LTC programme.";
+    }
+
+    const vocationalChoices = VOCATIONAL_CHOICE_FIELDS.map(
+      ([key]) => education[key]
+    );
+
+    const allowedSkills = new Set(
+      VOCATIONAL_SKILL_OPTIONS.map(([key]) => key)
+    );
+
+    if (
+      vocationalChoices.some(
+        (value) => !allowedSkills.has(value)
+      )
+    ) {
+      return "Select your first, second and third vocational skill choices.";
+    }
+
+    if (new Set(vocationalChoices).size !== 3) {
+      return "Choose three different vocational skills.";
+    }
+
+    const computerChoices = Array.isArray(
+      education.computer_proficiency
+    )
+      ? education.computer_proficiency.filter(
+          (value) => value !== "pathway_pc101_103"
+        )
+      : [];
+
+    if (
       !validSelection(
-        education.computer_proficiency,
+        computerChoices,
         COMPUTER_PROFICIENCY_OPTIONS
       )
     ) {
@@ -671,24 +621,17 @@ export function validateAdditionalStep(
     }
 
     if (
-      education.computer_proficiency.includes(
-        "limited_skills"
-      ) &&
-      education.computer_proficiency.length > 1
+      computerChoices.includes("limited_skills") &&
+      computerChoices.length > 1
     ) {
       return "Select either no or limited computer skills, or the specific skills that apply.";
     }
   }
 
   if (step === 6) {
-    const interests =
-      data.activity_interests || {};
-
-    const readiness =
-      data.program_readiness || {};
-
-    const declarations =
-      data.declarations || {};
+    const interests = data.activity_interests || {};
+    const readiness = data.program_readiness || {};
+    const declarations = data.declarations || {};
 
     if (
       !validSelection(
@@ -711,8 +654,7 @@ export function validateAdditionalStep(
     if (
       !COMMITMENT_OPTIONS.some(
         ([key]) =>
-          key ===
-          readiness.participation_commitment
+          key === readiness.participation_commitment
       )
     ) {
       return "Please select your level of commitment to participating in the program.";
@@ -722,58 +664,43 @@ export function validateAdditionalStep(
       !["string", "number"].includes(
         typeof readiness.preparedness_rating
       ) ||
-      !/^[1-5]$/.test(
-        String(readiness.preparedness_rating)
-      )
+      !/^[1-5]$/.test(String(readiness.preparedness_rating))
     ) {
       return "Choose a preparedness rating from 1 to 5.";
     }
 
     if (
-      !["yes", "no"].includes(
-        readiness.willing_to_relocate
-      )
+      !["yes", "no"].includes(readiness.willing_to_relocate)
     ) {
       return "Please tell us whether you can live on campus full-time throughout the three-month program.";
     }
 
     if (
       readiness.needs_accommodation &&
-      !["yes", "no"].includes(
-        readiness.needs_accommodation
-      )
+      !["yes", "no"].includes(readiness.needs_accommodation)
     ) {
       return "Choose Yes or No for accommodations, or leave it unanswered.";
     }
 
     if (
-      readiness.needs_accommodation ===
-        "yes" &&
+      readiness.needs_accommodation === "yes" &&
       !text(readiness.accommodation_details)
     ) {
       return "Please describe the accommodation or support you need.";
     }
 
     if (
-      typeof readiness.accommodation_details !==
-        "string" ||
-      readiness.accommodation_details.length >
-        2000
+      typeof readiness.accommodation_details !== "string" ||
+      readiness.accommodation_details.length > 2000
     ) {
       return "Keep accommodation details within 2,000 characters.";
     }
 
-    if (
-      declarations.information_accurate !==
-      "yes"
-    ) {
+    if (declarations.information_accurate !== "yes") {
       return "Please confirm that the information provided is accurate and complete before submitting.";
     }
 
-    if (
-      declarations.guardian_approval !==
-      "yes"
-    ) {
+    if (declarations.guardian_approval !== "yes") {
       return "Please obtain your parent’s or guardian’s approval before submitting your application.";
     }
 
@@ -786,19 +713,14 @@ export function validateAdditionalStep(
       return "Finish uploading your parent’s or guardian’s consent before continuing.";
     }
 
-    if (
-      declarations.leader_contact_authorized !==
-      "yes"
-    ) {
+    if (declarations.leader_contact_authorized !== "yes") {
       return "Please confirm your authorization for Admissions to contact your Bishop / Branch President, Stake / District President, and former Mission President.";
     }
   }
 
   if (
     step === 7 &&
-    !isValidVideoUrl(
-      data.video_presentation?.video_url
-    )
+    !isValidVideoUrl(data.video_presentation?.video_url)
   ) {
     return "Paste a valid HTTPS Loom share link for your video presentation.";
   }

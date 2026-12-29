@@ -887,16 +887,6 @@ export default function CandidateDashboard() {
                     {formatDate(submission.submitted_at)}
                   </dd>
                 </div>
-
-                <div>
-                  <dt className="text-slate-500">
-                    Application reference
-                  </dt>
-
-                  <dd className="mt-1 break-all text-slate-700">
-                    {submission.id}
-                  </dd>
-                </div>
               </dl>
             ) : (
               draft && (
@@ -945,6 +935,14 @@ export default function CandidateDashboard() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
 
 
 

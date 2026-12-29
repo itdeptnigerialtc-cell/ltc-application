@@ -8,8 +8,16 @@ const navigation = [
     icon: "applications",
     to: "/admin/dashboard",
   },
-  { label: "Interviews", icon: "interviews" },
-  { label: "Admitted Candidates", icon: "admitted" },
+  {
+    label: "Interviews",
+    icon: "interviews",
+    to: "/admin/interviews",
+  },
+  {
+    label: "Admitted Candidates",
+    icon: "admitted",
+    to: "/admin/admitted",
+  },
   { label: "Endorsements", icon: "endorsements" },
   { label: "Admission History", icon: "history" },
 ];
@@ -58,7 +66,6 @@ export default function AdmissionsSidebar() {
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-green-700">
               Admissions department
             </p>
-
             <p className="mt-1 text-sm text-slate-500">
               Application management
             </p>
@@ -68,7 +75,9 @@ export default function AdmissionsSidebar() {
             type="button"
             aria-expanded={menuOpen}
             aria-controls={menuId}
-            onClick={() => setMenuOpen((value) => !value)}
+            onClick={() =>
+              setMenuOpen((value) => !value)
+            }
             className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-green-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 lg:hidden"
           >
             {menuOpen ? "Close" : "Menu"}
@@ -78,7 +87,9 @@ export default function AdmissionsSidebar() {
         <nav
           id={menuId}
           aria-label="Admissions navigation"
-          className={`${menuOpen ? "block" : "hidden"} mt-6 lg:block`}
+          className={`${
+            menuOpen ? "block" : "hidden"
+          } mt-6 lg:block`}
         >
           <ul className="space-y-2">
             {navigation.map((item) => (

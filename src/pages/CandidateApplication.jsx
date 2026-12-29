@@ -4,7 +4,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import ApplicationConfirmation from "../components/application/ApplicationConfirmation";
 import ApplicationReview from "../components/application/ApplicationReview";
 import ApplicationAdditionalSteps from "../components/application/ApplicationAdditionalSteps";
-import ApplicationReflection from "../components/application/ApplicationReflection";
 
 import {
   STEP_TITLES,
@@ -32,35 +31,6 @@ const SECTION_STEPS = {
   declarations: 6,
   video_presentation: 7,
 };
-
-function correctionStepNumbers(sections) {
-  return [...new Set(sections.map((key) => SECTION_STEPS[key]))]
-    .filter(Boolean)
-    .sort((a, b) => a - b);
-}
-
-function isEditableCorrection(status) {
-  return (
-    status?.status === "changes_requested" &&
-    Number(status?.form_version) === 2 &&
-    !!status?.review_id &&
-    Array.isArray(status?.requested_sections) &&
-    status.requested_sections.length > 0 &&
-    status.requested_sections.every((key) =>
-      Object.hasOwn(SECTION_STEPS, key)
-    )
-  );
-}
-
-function correctionAnswers(submissionAnswers, draft, sections) {
-  const answers = { ...submissionAnswers };
-
-  for (const key of sections) {
-    answers[key] = draft[key];
-  }
-
-  return answers;
-}
 
 const inputClass =
   "mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-green-800 focus:ring-2 focus:ring-green-800/15 disabled:bg-slate-100 disabled:text-slate-500";
@@ -96,6 +66,35 @@ const emptyChurch = {
   local_leader_phone: "",
   local_leader_email: "",
 };
+
+function correctionStepNumbers(sections) {
+  return [...new Set(sections.map((key) => SECTION_STEPS[key]))]
+    .filter(Boolean)
+    .sort((a, b) => a - b);
+}
+
+function isEditableCorrection(status) {
+  return (
+    status?.status === "changes_requested" &&
+    Number(status?.form_version) === 2 &&
+    !!status?.review_id &&
+    Array.isArray(status?.requested_sections) &&
+    status.requested_sections.length > 0 &&
+    status.requested_sections.every((key) =>
+      Object.hasOwn(SECTION_STEPS, key)
+    )
+  );
+}
+
+function correctionAnswers(submissionAnswers, draft, sections) {
+  const answers = { ...submissionAnswers };
+
+  for (const key of sections) {
+    answers[key] = draft[key];
+  }
+
+  return answers;
+}
 
 function getToday() {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -376,14 +375,12 @@ export default function CandidateApplication() {
   const [editingFromReview, setEditingFromReview] =
     useState(false);
 
-  const [reflectionComplete, setReflectionComplete] =
-    useState(false);
-
   const [step, setStep] = useState(1);
   const [today, setToday] = useState(getToday);
 
   const [personal, setPersonal] = useState(emptyPersonal);
   const [church, setChurch] = useState(emptyChurch);
+
   const [additional, setAdditional] =
     useState(newAdditionalAnswers);
 
@@ -400,6 +397,7 @@ export default function CandidateApplication() {
 
   const canCorrect = isEditableCorrection(reviewStatus);
   const correctionMode = updateMode && canCorrect;
+
   const editableSteps =
     correctionStepNumbers(requestedSections);
 
@@ -485,9 +483,7 @@ export default function CandidateApplication() {
             .eq("user_id", userId)
             .maybeSingle(),
 
-          supabase.rpc(
-            "get_my_application_review_status"
-          ),
+          supabase.rpc("get_my_application_review_status"),
         ]);
 
         for (const result of [
@@ -573,10 +569,6 @@ export default function CandidateApplication() {
           restoreAdditionalAnswers(saved)
         );
 
-        setReflectionComplete(
-          saved?.reflection_acknowledged || false
-        );
-
         setStep(
           editing
             ? (
@@ -594,18 +586,12 @@ export default function CandidateApplication() {
                 ) > 30
                 ? 1
                 : Math.min(
-                    Math.max(
-                      saved?.current_step || 1,
-                      1
-                    ),
+                    Math.max(saved?.current_step || 1, 1),
                     REVIEW_STEP
                   )
         );
 
-        setSavedAt(
-          draft.data?.updated_at || null
-        );
-
+        setSavedAt(draft.data?.updated_at || null);
         setDirty(false);
 
         setStates(
@@ -648,15 +634,10 @@ export default function CandidateApplication() {
   ]);
 
   useEffect(() => {
-    if (!loading && reflectionComplete) {
+    if (!loading) {
       headingRef.current?.focus();
     }
-  }, [
-    loading,
-    reflectionComplete,
-    step,
-    submission,
-  ]);
+  }, [loading, step, submission]);
 
   useEffect(() => {
     function warn(event) {
@@ -671,16 +652,10 @@ export default function CandidateApplication() {
       event.returnValue = "";
     }
 
-    window.addEventListener(
-      "beforeunload",
-      warn
-    );
+    window.addEventListener("beforeunload", warn);
 
     return () => {
-      window.removeEventListener(
-        "beforeunload",
-        warn
-      );
+      window.removeEventListener("beforeunload", warn);
     };
   }, [dirty]);
 
@@ -736,21 +711,12 @@ export default function CandidateApplication() {
         ? "Bishop"
         : "Bishop / Branch President";
 
-  const age = getAge(
-    personal.date_of_birth,
-    today
-  );
+  const age = getAge(personal.date_of_birth, today);
+  const overAgeLimit = age !== null && age > 30;
 
-  const overAgeLimit =
-    age !== null && age > 30;
-
-  const birthDateIssue =
-    personal.date_of_birth
-      ? getBirthDateIssue(
-          personal.date_of_birth,
-          today
-        )
-      : "";
+  const birthDateIssue = personal.date_of_birth
+    ? getBirthDateIssue(personal.date_of_birth, today)
+    : "";
 
   function markChanged() {
     setCorrectionDeclared(false);
@@ -838,11 +804,7 @@ export default function CandidateApplication() {
     );
   }
 
-  function changeAdditional(
-    section,
-    name,
-    value
-  ) {
+  function changeAdditional(section, name, value) {
     if (!canEdit(section)) return;
 
     markChanged();
@@ -882,10 +844,7 @@ export default function CandidateApplication() {
     });
   }
 
-  async function saveDraft(
-    nextStep = step,
-    acknowledged = reflectionComplete
-  ) {
+  async function saveDraft(nextStep = step) {
     if (
       savingRef.current ||
       submittingRef.current ||
@@ -930,7 +889,11 @@ export default function CandidateApplication() {
           .upsert(
             {
               user_id: userId,
-              reflection_acknowledged: acknowledged,
+
+              // Legacy database compatibility.
+              // The introductory page is retired.
+              reflection_acknowledged: true,
+
               personal_information: personal,
               church_information: church,
               current_step: nextStep,
@@ -978,9 +941,7 @@ export default function CandidateApplication() {
     if (uploadingRef.current.size > 0) return;
 
     const currentBirthDateIssue =
-      getBirthDateIssue(
-        personal.date_of_birth
-      );
+      getBirthDateIssue(personal.date_of_birth);
 
     if (currentBirthDateIssue) {
       if (canEditStep(1)) setStep(1);
@@ -1014,12 +975,11 @@ export default function CandidateApplication() {
       return;
     }
 
-    const validationError =
-      validateAdditionalStep(
-        step,
-        additional,
-        today
-      );
+    const validationError = validateAdditionalStep(
+      step,
+      additional,
+      today
+    );
 
     if (validationError) {
       setError(validationError);
@@ -1030,9 +990,7 @@ export default function CandidateApplication() {
       step === STEP_TITLES.length ||
       (
         correctionMode &&
-        step === editableSteps[
-          editableSteps.length - 1
-        ]
+        step === editableSteps[editableSteps.length - 1]
       ) ||
       editingFromReview
     ) {
@@ -1060,10 +1018,7 @@ export default function CandidateApplication() {
         ? editableSteps.find(
             (value) => value > step
           ) || REVIEW_STEP
-        : Math.min(
-            step + 1,
-            REVIEW_STEP
-          );
+        : Math.min(step + 1, REVIEW_STEP);
 
     if (await saveDraft(nextStep)) {
       setStep(nextStep);
@@ -1132,8 +1087,7 @@ export default function CandidateApplication() {
           p_expected_updated_at: savedAt,
           ...(correctionMode
             ? {
-                p_review_id:
-                  reviewStatus.review_id,
+                p_review_id: reviewStatus.review_id,
               }
             : {}),
         }
@@ -1250,31 +1204,28 @@ export default function CandidateApplication() {
 
       <UserHeader profile={profile} />
 
-      {reflectionComplete &&
-        (!submission || correctionMode) && (
+      {(!submission || correctionMode) && (
+        <div
+          role="progressbar"
+          aria-label="Application step progress"
+          aria-valuemin={0}
+          aria-valuemax={REVIEW_STEP}
+          aria-valuenow={step}
+          aria-valuetext={`Step ${step} of ${REVIEW_STEP}: ${
+            step === REVIEW_STEP
+              ? "Review & submit"
+              : STEP_TITLES[step - 1]
+          }`}
+          className="h-1.5 w-full overflow-hidden bg-slate-200"
+        >
           <div
-            role="progressbar"
-            aria-label="Application step progress"
-            aria-valuemin={0}
-            aria-valuemax={REVIEW_STEP}
-            aria-valuenow={step}
-            aria-valuetext={`Step ${step} of ${REVIEW_STEP}: ${
-              step === REVIEW_STEP
-                ? "Review & submit"
-                : STEP_TITLES[step - 1]
-            }`}
-            className="h-1.5 w-full overflow-hidden bg-slate-200"
-          >
-            <div
-              className="h-full bg-green-900 transition-[width] duration-300 motion-reduce:transition-none"
-              style={{
-                width: `${
-                  (step / REVIEW_STEP) * 100
-                }%`,
-              }}
-            />
-          </div>
-        )}
+            className="h-full bg-green-900 transition-[width] duration-300 motion-reduce:transition-none"
+            style={{
+              width: `${(step / REVIEW_STEP) * 100}%`,
+            }}
+          />
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col lg:flex-row">
         <CandidateSidebar />
@@ -1314,10 +1265,7 @@ export default function CandidateApplication() {
               )}
             </div>
 
-            <div
-              role="status"
-              aria-live="polite"
-            >
+            <div role="status" aria-live="polite">
               {message && (
                 <p className="mb-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
                   {message}
@@ -1379,20 +1327,6 @@ export default function CandidateApplication() {
                   </div>
                 </details>
               </>
-            ) : !reflectionComplete ? (
-              <ApplicationReflection
-                onContinue={async () => {
-                  if (await saveDraft(1, true)) {
-                    setReflectionComplete(true);
-                    setStep(1);
-
-                    window.scrollTo({
-                      top: 0,
-                      behavior: "auto",
-                    });
-                  }
-                }}
-              />
             ) : (
               <>
                 {correctionMode && (
@@ -1406,9 +1340,9 @@ export default function CandidateApplication() {
                     </p>
 
                     <p className="mt-3 text-sm leading-7">
-                      Only the requested sections are open
-                      for editing. Save your changes,
-                      review the summary, and resubmit.
+                      Only the requested sections are open for
+                      editing. Save your changes, review the
+                      summary, and resubmit.
                     </p>
 
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -1440,9 +1374,7 @@ export default function CandidateApplication() {
                           uploading
                         }
                         onClick={async () => {
-                          if (
-                            await saveDraft(REVIEW_STEP)
-                          ) {
+                          if (await saveDraft(REVIEW_STEP)) {
                             setStep(REVIEW_STEP);
                             setEditingFromReview(false);
                           }
@@ -1482,23 +1414,6 @@ export default function CandidateApplication() {
                       Save your draft before leaving.
                     </p>
                   </div>
-
-                  <button
-                    type="button"
-                    disabled={
-                      correctionMode ||
-                      saving ||
-                      submitting ||
-                      uploading
-                    }
-                    onClick={() => {
-                      setReflectionComplete(false);
-                      setMessage("");
-                    }}
-                    className="text-sm font-semibold text-green-800 underline underline-offset-4"
-                  >
-                    Read reflection again
-                  </button>
                 </div>
 
                 {step === REVIEW_STEP ? (
@@ -1552,13 +1467,12 @@ export default function CandidateApplication() {
                             />
 
                             <span>
-                              I confirm that my updated
-                              answers are accurate and
-                              complete, and my personal
-                              responses are written in my
-                              own words. I understand that
-                              resubmitting does not
-                              guarantee admission.
+                              I confirm that my updated answers
+                              are accurate and complete, and my
+                              personal responses are written in
+                              my own words. I understand that
+                              resubmitting does not guarantee
+                              admission.
                             </span>
                           </label>
 
@@ -1566,9 +1480,7 @@ export default function CandidateApplication() {
                             <button
                               type="button"
                               onClick={() =>
-                                editSection(
-                                  editableSteps[0]
-                                )
+                                editSection(editableSteps[0])
                               }
                               className={secondaryClass}
                             >
@@ -1616,9 +1528,7 @@ export default function CandidateApplication() {
                     aria-busy={saving || uploading}
                     className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
                   >
-                    <fieldset
-                      disabled={saving || uploading}
-                    >
+                    <fieldset disabled={saving || uploading}>
                       <legend className="sr-only">
                         {STEP_TITLES[step - 1]}
                       </legend>
@@ -1693,10 +1603,9 @@ export default function CandidateApplication() {
                                 </div>
                               ) : (
                                 <p className="mt-2 text-xs leading-6 text-slate-500">
-                                  Applicants must be aged
-                                  30 or younger when
-                                  submitting their
-                                  application.
+                                  Applicants must be aged 30
+                                  or younger when submitting
+                                  their application.
                                 </p>
                               )}
                             </div>
@@ -1725,9 +1634,7 @@ export default function CandidateApplication() {
                             label="Other phone contacts (optional)"
                             type="tel"
                             maxLength={120}
-                            {...personalProps(
-                              "other_phones"
-                            )}
+                            {...personalProps("other_phones")}
                           />
 
                           <Field
@@ -1751,11 +1658,10 @@ export default function CandidateApplication() {
                             </h2>
 
                             <p className="mt-2 text-sm leading-6 text-slate-600">
-                              Choose the state grouping for
-                              your Church unit. This is
-                              separate from your state of
-                              origin. Some stakes serve
-                              more than one state.
+                              Choose the state grouping for your
+                              Church unit. This is separate from
+                              your state of origin. Some stakes
+                              serve more than one state.
                             </p>
 
                             <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -1763,17 +1669,13 @@ export default function CandidateApplication() {
                                 label="Church location state / FCT"
                                 required
                                 options={stateOptions}
-                                {...churchProps(
-                                  "state_code"
-                                )}
+                                {...churchProps("state_code")}
                               />
 
                               <Field
                                 label="Stake or district"
                                 required
-                                disabled={
-                                  !church.state_code
-                                }
+                                disabled={!church.state_code}
                                 options={[
                                   {
                                     value: "stake",
@@ -1784,9 +1686,7 @@ export default function CandidateApplication() {
                                     label: "District",
                                   },
                                 ]}
-                                {...churchProps(
-                                  "area_type"
-                                )}
+                                {...churchProps("area_type")}
                               />
 
                               <Field
@@ -1802,15 +1702,12 @@ export default function CandidateApplication() {
                                     label: area.name,
                                   })
                                 )}
-                                {...churchProps(
-                                  "area_id"
-                                )}
+                                {...churchProps("area_id")}
                               />
 
                               <Field
                                 label={
-                                  church.area_type ===
-                                  "district"
+                                  church.area_type === "district"
                                     ? "Branch name"
                                     : "Ward / Branch name"
                                 }
@@ -1825,9 +1722,7 @@ export default function CandidateApplication() {
                                     label: unit.name,
                                   })
                                 )}
-                                {...churchProps(
-                                  "unit_id"
-                                )}
+                                {...churchProps("unit_id")}
                               />
                             </div>
 
@@ -1838,13 +1733,11 @@ export default function CandidateApplication() {
                                   role="status"
                                   className="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900"
                                 >
-                                  No matching stakes or
-                                  districts are recorded
-                                  for this state yet.
-                                  Please contact Admissions
-                                  to have your unit added;
-                                  do not select an
-                                  unrelated unit.
+                                  No matching stakes or districts
+                                  are recorded for this state yet.
+                                  Please contact Admissions to
+                                  have your unit added; do not
+                                  select an unrelated unit.
                                 </p>
                               )}
 
@@ -1854,10 +1747,9 @@ export default function CandidateApplication() {
                                   role="status"
                                   className="mt-4 text-sm text-amber-900"
                                 >
-                                  No matching congregations
-                                  are recorded. Please
-                                  contact Admissions for
-                                  assistance.
+                                  No matching congregations are
+                                  recorded. Please contact
+                                  Admissions for assistance.
                                 </p>
                               )}
                           </section>
@@ -1965,9 +1857,7 @@ export default function CandidateApplication() {
                         <div className="flex flex-wrap gap-3">
                           {(
                             correctionMode
-                              ? editableSteps.indexOf(
-                                  step
-                                ) > 0
+                              ? editableSteps.indexOf(step) > 0
                               : step > 1
                           ) && (
                             <button
@@ -2012,8 +1902,7 @@ export default function CandidateApplication() {
                             ? "Saving..."
                             : editingFromReview
                               ? "Save & Return to Summary →"
-                              : step <
-                                  STEP_TITLES.length
+                              : step < STEP_TITLES.length
                                 ? "Save & Continue →"
                                 : "Save & Review Application →"}
                         </button>

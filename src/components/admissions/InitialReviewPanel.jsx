@@ -1,18 +1,18 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { supabase } from "../../lib/supabase";
-import {
-  STEP_TITLES,
-} from "../application/applicationQuestions";
 
-const SECTIONS = [
-  "personal_information",
-  "church_information",
-  "missionary_service",
-  "skills_interests",
-  "education",
-  "program_readiness",
-  "video_presentation",
-];
+const SECTION_LABELS = {
+  "personal_information": "Personal information",
+  "church_information": "Church membership & leadership",
+  "missionary_service": "Missionary service & languages",
+  "personal_reflection": "Personal reflection & goals",
+  "education": "Education, vocational interests & computer proficiency",
+  "activity_interests": "Activity clubs",
+  "program_readiness": "Program readiness & accommodations",
+  "declarations": "Declarations & parent / guardian consent",
+  "video_presentation": "Video presentation"
+};
+const SECTIONS = Object.keys(SECTION_LABELS);
 
 const DECISIONS = {
   invite_to_interview: "Invite to Interview",
@@ -250,7 +250,7 @@ export default function InitialReviewPanel({
               </legend>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                {SECTIONS.map((section, index) => (
+                {SECTIONS.map((section) => (
                   <label
                     key={section}
                     className="flex items-start gap-2 text-sm leading-6 text-slate-700"
@@ -271,7 +271,7 @@ export default function InitialReviewPanel({
                       className="mt-1 h-4 w-4 accent-green-900"
                     />
 
-                    {STEP_TITLES[index]}
+                    {SECTION_LABELS[section]}
                   </label>
                 ))}
               </div>
@@ -381,7 +381,7 @@ export default function InitialReviewPanel({
             {sections
               .map(
                 (section) =>
-                  STEP_TITLES[SECTIONS.indexOf(section)]
+                  SECTION_LABELS[section]
               )
               .join(", ")}
           </p>

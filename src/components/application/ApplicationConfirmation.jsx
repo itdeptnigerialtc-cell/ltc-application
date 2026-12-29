@@ -42,15 +42,6 @@ export default function ApplicationConfirmation({
       </div>
 
       <dl className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-sm">
-        <div>
-          <dt className="font-medium text-slate-500">
-            Application reference
-          </dt>
-
-          <dd className="mt-1 break-all font-semibold text-green-900">
-            {submission.id}
-          </dd>
-        </div>
 
         <div>
           <dt className="font-medium text-slate-500">
