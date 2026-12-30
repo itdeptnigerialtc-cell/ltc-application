@@ -24,6 +24,10 @@ export default function CandidateNotifications() {
     loading: notificationsLoading,
     error: notificationsError,
     markAsRead,
+    loadMore,
+    hasMore,
+    loadingMore,
+    refreshNotifications,
   } = useNotifications();
 
   const [profile, setProfile] = useState(null);
@@ -39,6 +43,7 @@ export default function CandidateNotifications() {
         return;
       }
 
+      setProfile(null);
       setProfileLoading(true);
       setProfileError("");
 
@@ -68,7 +73,7 @@ export default function CandidateNotifications() {
     };
   }, [userId]);
 
-  if (profileLoading || !profile) {
+  if (profileLoading || !profile || profile.id !== userId) {
     return (
       <div className="grid min-h-screen place-items-center bg-slate-50 px-6 text-center text-sm text-slate-600">
         {profileError ? (
@@ -97,6 +102,8 @@ export default function CandidateNotifications() {
                   Applicant Portal
                 </p>
 
+                <button type="button" onClick={refreshNotifications} disabled={notificationsLoading}
+                  className="mt-3 text-sm font-semibold text-green-800 underline">Refresh notifications</button>
                 <h1 className="mt-2 text-3xl font-bold text-slate-900">
                   Notifications
                 </h1>
@@ -195,6 +202,18 @@ export default function CandidateNotifications() {
                     </article>
                   );
                 })}
+                {hasMore && (
+                  <button
+                    type="button"
+                    onClick={loadMore}
+                    disabled={loadingMore}
+                    className="rounded-lg border border-green-800 px-4 py-2 text-sm font-semibold text-green-800 disabled:opacity-50"
+                  >
+                    {loadingMore
+                      ? "Loading…"
+                      : "Load older notifications"}
+                  </button>
+                )}
               </div>
             )}
           </div>

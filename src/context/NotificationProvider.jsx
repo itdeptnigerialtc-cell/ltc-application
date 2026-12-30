@@ -1,39 +1,68 @@
-
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
-
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import useAuth from "../hooks/useAuth";
 import { supabase } from "../lib/supabase";
 
 const NotificationContext = createContext(null);
+const PAGE_SIZE = 50;
+
+const emptyState = (userId) => ({
+  userId,
+  notifications: [],
+  unreadCount: 0,
+  loading: Boolean(userId),
+  loadingMore: false,
+  hasMore: false,
+  error: "",
+});
 
 export function NotificationProvider({ children }) {
   const { user } = useAuth();
-  const userId = user?.id;
+  const userId = user?.id ?? null;
+  const [state, setState] = useState(() => emptyState(userId));
+  const account = useRef({ userId });
+  const request = useRef(0);
+  const moreBusy = useRef(false);
 
-  const [notifications, setNotifications] = useState([]);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  useLayoutEffect(() => {
+    const identity = { userId };
+    account.current = identity;
+    request.current++;
+    moreBusy.current = false;
+
+    return () => {
+      if (account.current === identity) {
+        account.current = { userId: null };
+        request.current++;
+      }
+    };
+  }, [userId]);
+
+  const visible =
+    state.userId === userId ? state : emptyState(userId);
 
   const refreshNotifications = useCallback(async () => {
-    if (!userId) {
-      setNotifications([]);
-      setUnreadCount(0);
-      setLoading(false);
-      return;
-    }
+    if (!userId || account.current.userId !== userId) return;
+
+    const identity = account.current;
+    const ticket = ++request.current;
+
+    const current = () =>
+      account.current === identity &&
+      request.current === ticket;
+
+    moreBusy.current = false;
+
+    setState((previous) => ({
+      ...(previous.userId === userId
+        ? previous
+        : emptyState(userId)),
+      loading: true,
+      loadingMore: false,
+      error: "",
+    }));
 
     try {
-      setError("");
-
-      const [listResult, countResult] = await Promise.all([
+      const [list, count] = await Promise.all([
         supabase
           .from("notifications")
           .select(
@@ -41,7 +70,8 @@ export function NotificationProvider({ children }) {
           )
           .eq("user_id", userId)
           .order("created_at", { ascending: false })
-          .limit(50),
+          .order("id", { ascending: false })
+          .limit(PAGE_SIZE),
 
         supabase
           .from("notifications")
@@ -50,44 +80,117 @@ export function NotificationProvider({ children }) {
           .is("read_at", null),
       ]);
 
-      if (listResult.error) throw listResult.error;
-      if (countResult.error) throw countResult.error;
+      if (!current()) return;
+      if (list.error) throw list.error;
+      if (count.error) throw count.error;
 
-      setNotifications(listResult.data || []);
-      setUnreadCount(countResult.count || 0);
-    } catch (err) {
-      setError(
-        err?.message || "Unable to load your notifications."
-      );
-    } finally {
-      setLoading(false);
+      setState({
+        userId,
+        notifications: list.data || [],
+        unreadCount: count.count || 0,
+        loading: false,
+        loadingMore: false,
+        hasMore: (list.data || []).length === PAGE_SIZE,
+        error: "",
+      });
+    } catch (error) {
+      if (!current()) return;
+
+      setState((previous) => ({
+        ...previous,
+        loading: false,
+        error:
+          error?.message ||
+          "Unable to load your notifications.",
+      }));
     }
   }, [userId]);
 
-  // Keep the installed app icon badge synchronized with unread notifications.
-  useEffect(() => {
-    if (!("setAppBadge" in navigator)) return;
-
-    if (unreadCount > 0) {
-      navigator.setAppBadge(unreadCount).catch((err) => {
-        console.warn("Unable to update app badge:", err);
-      });
-    } else {
-      navigator.clearAppBadge().catch((err) => {
-        console.warn("Unable to clear app badge:", err);
-      });
-    }
-  }, [unreadCount]);
-
-  useEffect(() => {
-    if (!userId) {
-      setNotifications([]);
-      setUnreadCount(0);
-      setLoading(false);
+  const loadMore = useCallback(async () => {
+    if (
+      !userId ||
+      account.current.userId !== userId ||
+      state.userId !== userId ||
+      state.loading ||
+      !state.hasMore ||
+      moreBusy.current
+    ) {
       return;
     }
 
-    setLoading(true);
+    const last = state.notifications.at(-1);
+    if (!last) return;
+
+    const identity = account.current;
+    const ticket = ++request.current;
+
+    const current = () =>
+      account.current === identity &&
+      request.current === ticket;
+
+    moreBusy.current = true;
+
+    setState((previous) => ({
+      ...previous,
+      loadingMore: true,
+      error: "",
+    }));
+
+    try {
+      const result = await supabase
+        .from("notifications")
+        .select(
+          "id, type, title, body, target_url, metadata, created_at, read_at"
+        )
+        .eq("user_id", userId)
+        .or(
+          `created_at.lt.${last.created_at},and(created_at.eq.${last.created_at},id.lt.${last.id})`
+        )
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .limit(PAGE_SIZE);
+
+      if (!current()) return;
+      if (result.error) throw result.error;
+
+      setState((previous) => {
+        const known = new Set(
+          previous.notifications.map((item) => item.id)
+        );
+
+        return {
+          ...previous,
+          notifications: [
+            ...previous.notifications,
+            ...(result.data || []).filter(
+              (item) => !known.has(item.id)
+            ),
+          ],
+          loadingMore: false,
+          hasMore: (result.data || []).length === PAGE_SIZE,
+        };
+      });
+    } catch (error) {
+      if (current()) {
+        setState((previous) => ({
+          ...previous,
+          loadingMore: false,
+          error:
+            error?.message ||
+            "Unable to load older notifications.",
+        }));
+      }
+    } finally {
+      if (current()) moreBusy.current = false;
+    }
+  }, [userId, state]);
+
+  useEffect(() => {
+    if (!userId) {
+      setState(emptyState(null));
+      return;
+    }
+
     refreshNotifications();
 
     const channel = supabase
@@ -100,56 +203,73 @@ export function NotificationProvider({ children }) {
           table: "notifications",
           filter: `user_id=eq.${userId}`,
         },
-        () => {
-          refreshNotifications();
-        }
+        refreshNotifications
       )
       .subscribe();
 
     return () => {
-      supabase.removeChannel(channel);
+      void supabase.removeChannel(channel);
     };
   }, [userId, refreshNotifications]);
 
+  useEffect(() => {
+    try {
+      const result =
+        visible.unreadCount > 0
+          ? navigator.setAppBadge?.(visible.unreadCount)
+          : navigator.clearAppBadge?.();
+
+      Promise.resolve(result).catch(() => {});
+    } catch {
+      // Badge support must never block the application.
+    }
+  }, [visible.unreadCount]);
+
   const markAsRead = useCallback(
     async (notificationId) => {
-      if (!userId) return false;
-
-      const { error: updateError } = await supabase
-        .from("notifications")
-        .update({ read_at: new Date().toISOString() })
-        .eq("id", notificationId)
-        .eq("user_id", userId)
-        .is("read_at", null);
-
-      if (updateError) {
-        setError(updateError.message);
+      if (!userId || account.current.userId !== userId) {
         return false;
       }
 
-      await refreshNotifications();
-      return true;
+      const identity = account.current;
+
+      try {
+        const result = await supabase
+          .from("notifications")
+          .update({ read_at: new Date().toISOString() })
+          .eq("id", notificationId)
+          .eq("user_id", userId)
+          .is("read_at", null);
+
+        if (account.current !== identity) return false;
+        if (result.error) throw result.error;
+
+        await refreshNotifications();
+        return true;
+      } catch (error) {
+        if (account.current === identity) {
+          setState((previous) => ({
+            ...previous,
+            error:
+              error?.message ||
+              "Unable to mark the notification as read.",
+          }));
+        }
+
+        return false;
+      }
     },
     [userId, refreshNotifications]
   );
 
   const value = useMemo(
     () => ({
-      notifications,
-      unreadCount,
-      loading,
-      error,
+      ...visible,
       refreshNotifications,
       markAsRead,
+      loadMore,
     }),
-    [
-      notifications,
-      unreadCount,
-      loading,
-      error,
-      refreshNotifications,
-      markAsRead,
-    ]
+    [visible, refreshNotifications, markAsRead, loadMore]
   );
 
   return (

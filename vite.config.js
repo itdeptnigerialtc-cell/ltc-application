@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: "LTC App",
         short_name: "LTC App",
-        description: "Light Training Centre Application",
+        description: "Nigeria Light Training Center Application",
         start_url: "/",
         scope: "/",
         display: "standalone",
