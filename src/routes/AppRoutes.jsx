@@ -1,3 +1,4 @@
+
 import { Link, Route, Routes } from "react-router-dom";
 
 import LandingPage from "../pages/LandingPage";
@@ -7,6 +8,7 @@ import ForgotPasswordPage from "../pages/ForgotPasswordPage";
 import ResetPasswordPage from "../pages/ResetPasswordPage";
 import CandidateDashboard from "../pages/CandidateDashboard";
 import CandidateApplication from "../pages/CandidateApplication";
+import CandidateNotifications from "../pages/CandidateNotifications";
 import AboutPage from "../pages/AboutPage";
 import HelpSupportPage from "../pages/HelpSupportPage";
 import AdminDashboard from "../pages/AdminDashboard";
@@ -49,6 +51,11 @@ export default function AppRoutes() {
           <Route
             path="/candidate/application"
             element={<CandidateApplication />}
+          />
+
+          <Route
+            path="/candidate/notifications"
+            element={<CandidateNotifications />}
           />
         </Route>
 
