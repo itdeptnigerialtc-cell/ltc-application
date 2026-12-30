@@ -584,7 +584,7 @@ export function validateAdditionalStep(step, answers, today) {
     }
 
     const vocationalChoices = VOCATIONAL_CHOICE_FIELDS.map(
-      ([key]) => education[key]
+      ([key]) => education[key] || ""
     );
 
     const allowedSkills = new Set(
@@ -592,15 +592,25 @@ export function validateAdditionalStep(step, answers, today) {
     );
 
     if (
-      vocationalChoices.some(
-        (value) => !allowedSkills.has(value)
-      )
+      !allowedSkills.has(vocationalChoices[0]) ||
+      !allowedSkills.has(vocationalChoices[1])
     ) {
-      return "Select your first, second and third vocational skill choices.";
+      return "Select your first and second vocational skill choices. The third choice is optional.";
     }
 
-    if (new Set(vocationalChoices).size !== 3) {
-      return "Choose three different vocational skills.";
+    if (
+      vocationalChoices[2] &&
+      !allowedSkills.has(vocationalChoices[2])
+    ) {
+      return "Select a valid third vocational choice or leave it blank.";
+    }
+
+    const selectedSkills = vocationalChoices.filter(Boolean);
+
+    if (
+      new Set(selectedSkills).size !== selectedSkills.length
+    ) {
+      return "Choose different vocational skills for each selected preference.";
     }
 
     const computerChoices = Array.isArray(

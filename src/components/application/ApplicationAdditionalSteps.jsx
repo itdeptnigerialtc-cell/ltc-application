@@ -603,15 +603,15 @@ export default function ApplicationAdditionalSteps({
           </legend>
 
           <p className="text-sm text-slate-600">
-            Choose three different skills in order of preference.
+            Choose your first and second skills in order of preference. The third choice is optional. All selected skills must be different.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-3">
             {VOCATIONAL_CHOICE_FIELDS.map(([key, label]) => (
               <Question
                 key={key}
-                label={label}
-                required
+                label={key === "vocational_third_choice" ? label + " (optional)" : label}
+                required={key !== "vocational_third_choice"}
                 options={VOCATIONAL_SKILL_OPTIONS.filter(
                   ([value]) =>
                     education[key] === value ||

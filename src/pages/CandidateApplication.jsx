@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { normalizePhoneContacts, phoneIssue, validatePersonalContactDetails, validateChurchContacts } from "../lib/applicationContactRules";
 import { Link, useSearchParams } from "react-router-dom";
 
 import ApplicationConfirmation from "../components/application/ApplicationConfirmation";
@@ -52,6 +53,8 @@ const emptyPersonal = {
   whatsapp: "",
   other_phones: "",
   state_of_origin: "",
+  has_ltc_connection: "",
+  ltc_connection_names: "",
 };
 
 const emptyChurch = {
@@ -149,12 +152,13 @@ function getBirthDateIssue(dateOfBirth, today = getToday()) {
 }
 
 function Field({
-  label,
-  required = false,
-  options,
-  placeholder = "Select an option",
-  ...props
+  label, required = false, options,
+  placeholder = "Select an option", ...props
 }) {
+  const hintId = useId();
+  const phone = props.type === "tel";
+  const multiple = props.name !== "whatsapp";
+
   return (
     <label className="block text-sm font-semibold text-slate-700">
       {label}
@@ -174,7 +178,10 @@ function Field({
           <option value="">{placeholder}</option>
 
           {options.map((option) => (
-            <option key={option.value} value={option.value}>
+            <option
+              key={option.value}
+              value={option.value}
+            >
               {option.label}
             </option>
           ))}
@@ -184,7 +191,60 @@ function Field({
           {...props}
           required={required}
           className={inputClass}
+          inputMode={phone ? "tel" : props.inputMode}
+          aria-describedby={
+            phone ? hintId : props["aria-describedby"]
+          }
+          placeholder={
+            phone ? "+2348031234567" : props.placeholder
+          }
+          onChange={(event) => {
+            if (phone) {
+              event.currentTarget.setCustomValidity("");
+            }
+
+            props.onChange?.(event);
+          }}
+          onBlur={(event) => {
+            if (phone) {
+              const raw = event.currentTarget.value;
+              const normalized =
+                normalizePhoneContacts(raw, multiple);
+
+              event.currentTarget.setCustomValidity(
+                phoneIssue(raw, label, required, multiple)
+              );
+
+              if (
+                normalized !== null &&
+                normalized !== raw
+              ) {
+                props.onChange?.({
+                  target: {
+                    name: props.name,
+                    value: normalized,
+                  },
+                });
+              }
+            }
+
+            props.onBlur?.(event);
+          }}
         />
+      )}
+
+      {phone && (
+        <span
+          id={hintId}
+          className="mt-2 block text-xs font-normal leading-6 text-slate-500"
+        >
+          Enter a Nigerian 11-digit number or an
+          international number with its country code.
+          Nigerian numbers are saved as +2348031234567.
+          {multiple
+            ? " Separate multiple numbers with commas."
+            : " Enter one number only."}
+        </span>
       )}
     </label>
   );
@@ -228,6 +288,8 @@ function findApplicationIssues({
   locations,
   units,
   today,
+  validatePersonalUpdates = true,
+  validateChurchUpdates = true,
 }) {
   const issues = [];
 
@@ -337,6 +399,23 @@ function findApplicationIssues({
       message:
         "Your mission start date must be after your date of birth.",
     });
+  }
+
+  if (validatePersonalUpdates) {
+    const message =
+      validatePersonalContactDetails(personal);
+
+    if (message) {
+      issues.push({ step: 1, message });
+    }
+  }
+
+  if (validateChurchUpdates) {
+    const message = validateChurchContacts(church);
+
+    if (message) {
+      issues.push({ step: 2, message });
+    }
   }
 
   return issues.sort((a, b) => a.step - b.step);
@@ -734,6 +813,7 @@ export default function CandidateApplication() {
     setPersonal((current) => ({
       ...current,
       [name]: value,
+      ...(name === "has_ltc_connection" && value !== "yes" ? { ltc_connection_names: "" } : {}),
     }));
   }
 
@@ -841,6 +921,8 @@ export default function CandidateApplication() {
       locations,
       units,
       today: getToday(),
+      validatePersonalUpdates: canEdit("personal_information"),
+      validateChurchUpdates: canEdit("church_information"),
     });
   }
 
@@ -939,6 +1021,17 @@ export default function CandidateApplication() {
     event.preventDefault();
 
     if (uploadingRef.current.size > 0) return;
+
+    const contactIssue = step === 1
+      ? validatePersonalContactDetails(personal)
+      : step === 2
+        ? validateChurchContacts(church)
+        : "";
+
+    if (contactIssue) {
+      setError(contactIssue);
+      return;
+    }
 
     const currentBirthDateIssue =
       getBirthDateIssue(personal.date_of_birth);
@@ -1722,6 +1815,34 @@ export default function CandidateApplication() {
                               "state_of_origin"
                             )}
                           />
+
+                          <div className="sm:col-span-2">
+                            <Field
+                              label="Do you have any relatives, or know anyone, currently working at Nigeria Light Training Center?"
+                              required
+                              options={[
+                                { value: "yes", label: "Yes" },
+                                { value: "no", label: "No" },
+                              ]}
+                              {...personalProps(
+                                "has_ltc_connection"
+                              )}
+                            />
+                          </div>
+
+                          {personal.has_ltc_connection === "yes" && (
+                            <div className="sm:col-span-2">
+                              <Field
+                                label="Please provide their full names"
+                                required
+                                maxLength={500}
+                                placeholder="Separate names with commas"
+                                {...personalProps(
+                                  "ltc_connection_names"
+                                )}
+                              />
+                            </div>
+                          )}
                         </div>
                       ) : step === 2 ? (
                         <div className="space-y-8">

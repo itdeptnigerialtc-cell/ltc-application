@@ -1,3 +1,4 @@
+import { displayPhoneContacts } from "../../lib/applicationContactRules";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { supabase } from "../../lib/supabase";
@@ -282,8 +283,27 @@ function buildReviewSections({
       row("Gender", human(personal.gender)),
       row("Date of birth", personal.date_of_birth),
       row("Email", personal.email),
-      row("WhatsApp", personal.whatsapp),
-      row("Other phone contacts", personal.other_phones),
+      row("WhatsApp", displayPhoneContacts(personal.whatsapp)),
+      row(
+        "Other phone contacts",
+        displayPhoneContacts(personal.other_phones)
+      ),
+
+      row(
+        "Do you have relatives or know anyone working at Nigeria Light Training Center?",
+        human(personal.has_ltc_connection),
+        true
+      ),
+
+      ...(personal.has_ltc_connection === "yes"
+        ? [
+            row(
+              "Full names of LTC staff you know",
+              personal.ltc_connection_names,
+              true
+            ),
+          ]
+        : []),
       row(
         "State of origin",
         origin?.name || personal.state_of_origin
@@ -309,7 +329,7 @@ function buildReviewSections({
       ),
       row(
         "Stake / District President’s phone contacts",
-        church.president_phone
+        displayPhoneContacts(church.president_phone)
       ),
       row(
         "Stake / District President’s email",
@@ -321,7 +341,7 @@ function buildReviewSections({
       ),
       row(
         "Bishop / Branch President’s phone contacts",
-        church.local_leader_phone
+        displayPhoneContacts(church.local_leader_phone)
       ),
       row(
         "Bishop / Branch President’s email",
@@ -373,8 +393,8 @@ function buildReviewSections({
             ),
             ...VOCATIONAL_CHOICE_FIELDS.map(([key, label]) =>
               row(
-                "Vocational skill — " + label,
-                choiceLabel(
+                "Vocational skill — " + label + (key === "vocational_third_choice" ? " (optional)" : ""),
+                key === "vocational_third_choice" && !education[key] ? "Not selected" : choiceLabel(
                   education[key],
                   VOCATIONAL_SKILL_OPTIONS
                 )
