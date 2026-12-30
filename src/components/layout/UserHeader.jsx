@@ -12,7 +12,13 @@ const IMAGE_EXTENSIONS = {
   "image/webp": "webp",
 };
 
-export default function UserHeader({ profile }) {
+export default function UserHeader({
+  profile,
+  onPhotoSaved,
+  onPhotoBusyChange,
+  photoDisabled = false,
+  photoButtonId,
+}) {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
   const uploadingRef = useRef(false);
@@ -95,7 +101,7 @@ export default function UserHeader({ profile }) {
 
     event.target.value = "";
 
-    if (!file || uploadingRef.current) return;
+    if (!file || uploadingRef.current || photoDisabled) return;
 
     dismissNotification();
 
@@ -113,6 +119,7 @@ export default function UserHeader({ profile }) {
 
     uploadingRef.current = true;
     setUploading(true);
+    onPhotoBusyChange?.(true);
 
     try {
       const previewUrl = URL.createObjectURL(file);
@@ -158,6 +165,10 @@ export default function UserHeader({ profile }) {
         path: updatedProfile.avatar_url,
       });
 
+      onPhotoSaved?.({
+        id: profile.id,
+        avatar_url: updatedProfile.avatar_url,
+      });
       setMessage("Profile photo updated.");
     } catch (err) {
       setError(
@@ -166,6 +177,7 @@ export default function UserHeader({ profile }) {
     } finally {
       uploadingRef.current = false;
       setUploading(false);
+      onPhotoBusyChange?.(false);
     }
   }
 
@@ -224,7 +236,7 @@ export default function UserHeader({ profile }) {
                 accept="image/jpeg,image/png,image/webp"
                 aria-label="Choose a profile photo"
                 onChange={handlePhotoChange}
-                disabled={uploading || loggingOut}
+                disabled={uploading || loggingOut || photoDisabled}
                 className="hidden"
               />
 
@@ -235,9 +247,10 @@ export default function UserHeader({ profile }) {
                     ? "Uploading profile photo"
                     : "Upload or change your profile photo"
                 }
+                id={photoButtonId}
                 aria-busy={uploading}
                 title="Change profile photo"
-                disabled={uploading || loggingOut}
+                disabled={uploading || loggingOut || photoDisabled}
                 onClick={() => fileInputRef.current?.click()}
                 className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-green-200 bg-green-100 text-sm font-bold text-green-900 transition hover:ring-4 hover:ring-green-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60"
               >

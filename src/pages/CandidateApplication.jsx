@@ -1076,6 +1076,30 @@ export default function CandidateApplication() {
 
     try {
       const {
+        data: photoStatus,
+        error: photoError,
+      } = await supabase.rpc(
+        "get_my_submission_photo_status"
+      );
+
+      if (photoError) throw photoError;
+
+      if (!photoStatus?.avatar_url) {
+        throw new Error(
+          "Please upload your profile photo before submitting."
+        );
+      }
+
+      setProfile((current) =>
+        current?.id === userId
+          ? {
+              ...current,
+              avatar_url: photoStatus.avatar_url,
+            }
+          : current
+      );
+
+      const {
         data,
         error: submitError,
       } = await supabase.rpc(
@@ -1202,7 +1226,24 @@ export default function CandidateApplication() {
         Skip to application content
       </a>
 
-      <UserHeader profile={profile} />
+      <UserHeader
+        profile={profile}
+        photoButtonId="application-profile-photo"
+        photoDisabled={saving || submitting}
+        onPhotoBusyChange={(busy) =>
+          handleUploadBusyChange("profile_photo", busy)
+        }
+        onPhotoSaved={(updatedProfile) => {
+          setProfile((current) =>
+            current?.id === updatedProfile.id
+              ? {
+                  ...current,
+                  avatar_url: updatedProfile.avatar_url,
+                }
+              : current
+          );
+        }}
+      />
 
       {(!submission || correctionMode) && (
         <div
@@ -1415,6 +1456,43 @@ export default function CandidateApplication() {
                     </p>
                   </div>
                 </div>
+
+                {!profile.avatar_url && (
+                  <section
+                    className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5"
+                    aria-labelledby="required-profile-photo-title"
+                  >
+                    <h2
+                      id="required-profile-photo-title"
+                      className="font-semibold text-green-900"
+                    >
+                      Profile photo required
+                    </h2>
+
+                    <p className="mt-2 text-sm leading-7 text-slate-700">
+                      Upload a clear photo of yourself before
+                      submitting your application. Choose a JPG,
+                      PNG, or WebP image no larger than 2 MB.
+                      You can continue completing and saving
+                      your draft without a photo.
+                    </p>
+
+                    <button
+                      type="button"
+                      disabled={saving || submitting || uploading}
+                      onClick={() =>
+                        document
+                          .getElementById("application-profile-photo")
+                          ?.click()
+                      }
+                      className={secondaryClass + " mt-4"}
+                    >
+                      {uploading
+                        ? "Wait for uploads to finish..."
+                        : "Upload profile photo"}
+                    </button>
+                  </section>
+                )}
 
                 {step === REVIEW_STEP ? (
                   correctionMode ? (
