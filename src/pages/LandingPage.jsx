@@ -80,7 +80,7 @@ export default function LandingPage() {
 
           <div className="mx-auto flex min-h-[620px] max-w-5xl flex-col items-center justify-center px-6 pb-24 pt-36 text-center sm:min-h-[680px] lg:pb-32 lg:pt-40">
             <h1 className="mt-8 max-w-4xl text-4xl font-medium leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Your mission ended.
+              Your full-time mission has ended.
               <br />
               <span className="text-ltc-gold">
                 Your purpose is just beginning.
@@ -89,7 +89,7 @@ export default function LandingPage() {
 
             <p className="mt-7 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
               A fully funded residential scholarship program—covering tuition,
-              housing, and meals—helping returned missionaries build spiritual
+              housing, and meals—helping <strong>YSA</strong> returned missionaries build spiritual
               strength, practical vocational skills, and self-reliance at the
               Nigeria Light Training Center.
             </p>
@@ -366,7 +366,7 @@ export default function LandingPage() {
                   </h3>
 
                   <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-600">
-                    For single returned missionaries aged 20–30, typically
+                    For YSA returned missionaries aged 20–30, typically
                     within two years of completing their mission, who are
                     available to live and learn on campus full-time for up to
                     nine months.

@@ -156,7 +156,7 @@ export default function AboutPage() {
               id="about-page-title"
               className="mt-6 max-w-4xl font-serif text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
             >
-              Equipping returned missionaries to lead lives of faith, skill, and
+              Equipping YSA returned missionaries to lead lives of faith, skill, and
               self-reliance.
             </h1>
 
@@ -204,7 +204,7 @@ export default function AboutPage() {
 
               <p className="mt-4 text-base leading-8 text-slate-600">
                 The months after a full-time mission are a defining window. LTC
-                walks alongside single returned missionaries in a spirit-led
+                walks alongside YSA returned missionaries in a spirit-led
                 environment—helping them discover their God-given light, become
                 self-reliant, lead with purpose, and fulfil their divine
                 purposes as true disciples of Jesus Christ.

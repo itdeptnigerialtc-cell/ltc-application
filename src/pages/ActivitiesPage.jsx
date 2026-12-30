@@ -18,7 +18,7 @@ const PHOTOS = [
     category: "Campus Community",
     title: "Growing Together",
     caption:
-      "A community of returned missionaries learning, serving, and building friendships together.",
+      "A community of YSA returned missionaries learning, serving, and building friendships together.",
     alt: "LTC campus community",
     src: groupPhoto,
   },
@@ -305,7 +305,7 @@ export default function ActivitiesPage() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8">
-              Where returned missionaries learn together,
+              Where YSA returned missionaries learn together,
               serve together, and build lifelong friendships.
             </p>
 

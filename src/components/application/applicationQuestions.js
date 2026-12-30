@@ -513,7 +513,7 @@ export function validateAdditionalStep(step, answers, today) {
       mission.start_date > today ||
       mission.end_date > today
     ) {
-      return "For returned missionaries, mission dates cannot be in the future.";
+      return "For YSA returned missionaries, mission dates cannot be in the future.";
     }
 
     if (
