@@ -91,7 +91,7 @@ export default function LandingPage() {
               A fully funded residential scholarship program—covering tuition,
               housing, and meals—helping returned missionaries build spiritual
               strength, practical vocational skills, and self-reliance at the
-              Light Training Centre, Nigeria.
+              Nigeria Light Training Center.
             </p>
 
             <div className="mt-10 flex w-full flex-col justify-center gap-4 sm:w-auto sm:flex-row">
@@ -168,7 +168,7 @@ export default function LandingPage() {
 
               <div className="rounded-2xl border border-ltc-green/20 p-6 sm:p-8 lg:p-10">
                 <p className="max-w-2xl text-lg leading-8 text-slate-700">
-                  The Light Training Centre (LTC) walks alongside returned
+                  The Nigeria Light Training Center (LTC) walks alongside returned
                   missionaries during the pivotal months after their mission.
                 </p>
 
@@ -263,7 +263,7 @@ export default function LandingPage() {
               <figure className="relative isolate overflow-hidden rounded-3xl border border-ltc-green/15 bg-ltc-cream">
                 <img
                   src={classroom}
-                  alt="Students learning together at the Light Training Centre"
+                  alt="Students learning together at the Nigeria Light Training Center"
                   width={960}
                   height={620}
                   loading="lazy"
@@ -412,7 +412,7 @@ export default function LandingPage() {
 
       <footer className="border-t border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 py-7 text-xs leading-6 text-slate-500 sm:flex-row lg:px-8">
-          <p>© {new Date().getFullYear()} Light Training Centre, Nigeria</p>
+          <p>© {new Date().getFullYear()} Nigeria Light Training Center</p>
 
           <p className="font-medium text-ltc-green">Discover · Grow · Share</p>
         </div>

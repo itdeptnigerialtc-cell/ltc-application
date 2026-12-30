@@ -42,7 +42,7 @@ const secondaryClass =
   "rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-green-900 hover:bg-green-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 disabled:opacity-60";
 
 const AGE_ELIGIBILITY_MESSAGE =
-  "Thank you for your interest in the Light Training Centre. This program accepts applicants aged 30 or younger. Based on your date of birth, you are outside the eligible age range and cannot continue this application. If you entered your date of birth incorrectly, please update it.";
+  "Thank you for your interest in the Nigeria Light Training Center. This program accepts applicants aged 30 or younger. Based on your date of birth, you are outside the eligible age range and cannot continue this application. If you entered your date of birth incorrectly, please update it.";
 
 const emptyPersonal = {
   full_name: "",

@@ -84,7 +84,7 @@ export default function SignInPage() {
     <AuthLayout
       eyebrow="Welcome back"
       title="Sign in to your account"
-      description="Continue your journey with the Light Training Centre."
+      description="Continue your journey with the Nigeria Light Training Center."
     >
       <form
         onSubmit={handleSubmit}

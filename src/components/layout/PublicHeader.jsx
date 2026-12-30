@@ -38,7 +38,7 @@ export default function PublicHeader() {
           <a
             href="/"
             onClick={closeMenu}
-            aria-label="Nigeria Light Training Centre home"
+            aria-label="Nigeria Light Training Center home"
             className={`flex min-w-0 items-center gap-2 rounded-xl sm:gap-3 ${focusClass}`}
           >
             {!logoFailed ? (
@@ -61,7 +61,7 @@ export default function PublicHeader() {
 
             <span className="min-w-0">
               <span className="block text-xs font-bold leading-snug text-ltc-green sm:text-base">
-                Nigeria Light Training Centre
+                Nigeria Light Training Center
               </span>
 
               <span className="mt-1 block text-[8px] font-semibold uppercase tracking-[0.12em] text-slate-600 sm:text-[10px] sm:tracking-[0.18em]">

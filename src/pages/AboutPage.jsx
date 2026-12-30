@@ -71,7 +71,7 @@ const values = [
 //   {
 //     name: "Miracle J.",
 //     quote:
-//       "Coming home from a mission can feel overwhelming, and the Light Training Centre gives you a safe, uplifting environment where you can learn hands-on skills, build good habits, and grow alongside people who genuinely care about your success.",
+//       "Coming home from a mission can feel overwhelming, and the Nigeria Light Training Center gives you a safe, uplifting environment where you can learn hands-on skills, build good habits, and grow alongside people who genuinely care about your success.",
 //   },
 //   {
 //     name: "Jennifer",
@@ -95,7 +95,7 @@ const testimonials = [
     name: "Miracle J.",
     image: miraclePhoto,
     quote:
-      "Coming home from a mission can feel overwhelming, and the Light Training Centre gives you a safe, uplifting environment where you can learn hands-on skills, build good habits, and grow alongside people who genuinely care about your success.",
+      "Coming home from a mission can feel overwhelming, and the Nigeria Light Training Center gives you a safe, uplifting environment where you can learn hands-on skills, build good habits, and grow alongside people who genuinely care about your success.",
   },
   {
     name: "Jennifer",
@@ -161,7 +161,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="mt-7 max-w-3xl text-base leading-8 text-green-50/85 sm:text-lg">
-              The Light Training Centre (LTC) Nigeria is a Christ-centred
+              The Nigeria Light Training Center (LTC) is a Christ-centred
               residential campus in Ogun State created to help Young Single
               Adult returned missionaries bridge the gap between missionary
               service and purposeful adulthood.
@@ -194,7 +194,7 @@ export default function AboutPage() {
               </h2>
 
               <p className="mt-6 text-base leading-8 text-slate-600">
-                The Light Training Centre (LTC), Nigeria, is founded by the{" "}
+                The Nigeria Light Training Center (LTC), is founded by the{" "}
                 <strong className="font-semibold text-slate-800">
                   Every Good Gift (EGG) Foundation
                 </strong>
@@ -537,7 +537,7 @@ export default function AboutPage() {
 
       <footer className="border-t border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-6 py-7 text-xs leading-6 text-slate-500 sm:flex-row lg:px-8">
-          <p>© {new Date().getFullYear()} Light Training Centre, Nigeria</p>
+          <p>© {new Date().getFullYear()} Nigeria Light Training Center</p>
           <p className="font-semibold text-green-900">
             Discover · Grow · Share
           </p>

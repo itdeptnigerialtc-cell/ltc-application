@@ -22,7 +22,7 @@ export default function ApplicationConfirmation({
 
       <div className="mt-7 space-y-5 text-base leading-8 text-slate-600 sm:text-lg">
         <p>
-          Your application to the Nigeria Light Training Centre
+          Your application to the Nigeria Light Training Center
           has been received. Our Admissions team will review
           your information and contact you if further information
           or next steps are required.

@@ -43,7 +43,7 @@ const STATUS_CONTENT = {
     title: "Application declined",
     dot: "bg-slate-400",
     paragraphs: [
-      "Thank you for your interest in the Light Training Centre. After reviewing your application, Admissions has decided not to progress it to the next stage.",
+      "Thank you for your interest in the Nigeria Light Training Center. After reviewing your application, Admissions has decided not to progress it to the next stage.",
       "Please read the Admissions message below, if provided. Your submitted application remains available for your records.",
     ],
   },
@@ -806,7 +806,7 @@ export default function CandidateDashboard() {
                 <p>
                   {draft
                     ? "Your application is saved as a draft and has not been submitted. Continue where you left off, review your answers and submit when you are ready."
-                    : "Take the first step towards your next chapter at the Light Training Centre."}
+                    : "Take the first step towards your next chapter at the Nigeria Light Training Center."}
                 </p>
 
                 {!draft && (

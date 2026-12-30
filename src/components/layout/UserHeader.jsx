@@ -205,7 +205,7 @@ export default function UserHeader({ profile }) {
 
           <span>
             <span className="block text-sm font-bold text-green-900">
-              Nigeria Light Training Centre
+              Nigeria Light Training Center
             </span>
 
             <span className="mt-1 block text-xs text-slate-500">

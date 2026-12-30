@@ -887,7 +887,7 @@ export default function ApplicationAdditionalSteps({
           <p className="mt-3 text-sm leading-7 text-slate-600">
             Record a short Loom video of no more than two
             minutes. Introduce yourself and explain why you
-            would like to join the Light Training Centre.
+            would like to join the Nigeria Light Training Center.
           </p>
         </div>
 

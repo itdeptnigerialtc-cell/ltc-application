@@ -73,7 +73,7 @@ export default function SignUpPage() {
     <AuthLayout
       eyebrow="Begin your next chapter"
       title="Create your account"
-      description="Register to begin your application to the Light Training Centre."
+      description="Register to begin your application to the Nigeria Light Training Center."
     >
       {success ? (
         <div className="mt-7">

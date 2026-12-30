@@ -54,9 +54,9 @@ export const faqs = [
   {
     id: "what-is-ltc",
     category: "programme",
-    question: "What is the Light Training Centre?",
+    question: "What is the Nigeria Light Training Center?",
     paragraphs: [
-      "The Light Training Centre, Nigeria is a Christ-centred residential learning community that helps returned missionaries build spiritual strength, practical skills, leadership, and self-reliance.",
+      "The Nigeria Light Training Center is a Christ-centred residential learning community that helps returned missionaries build spiritual strength, practical skills, leadership, and self-reliance.",
       "LTC’s full programme vision is a nine-month residential scholarship experience. Check the published requirements for your chosen intake, as interim cohorts may have a different duration.",
     ],
   },
