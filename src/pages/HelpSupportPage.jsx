@@ -2,11 +2,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PublicHeader from "../components/layout/PublicHeader";
+import AdmissionsContact from "../components/support/AdmissionsContact";
 
-import {
-  documentChecklist,
-  supportConfig,
-} from "../data/supportData";
+import { documentChecklist, supportConfig } from "../data/supportData";
 
 const faqCategories = [
   { id: "all", label: "All questions" },
@@ -129,8 +127,7 @@ export default function HelpSupportPage() {
     const search = query.trim().toLowerCase();
 
     return faqs.filter((faq) => {
-      const matchesCategory =
-        category === "all" || faq.category === category;
+      const matchesCategory = category === "all" || faq.category === category;
 
       const searchableText = [
         faq.question,
@@ -141,38 +138,32 @@ export default function HelpSupportPage() {
         .join(" ")
         .toLowerCase();
 
-      return (
-        matchesCategory &&
-        searchableText.includes(search)
-      );
+      return matchesCategory && searchableText.includes(search);
     });
   }, [query, category]);
 
   const allVisibleOpen =
     filteredFaqs.length > 0 &&
-    filteredFaqs.every((faq) =>
-      openQuestions.includes(faq.id)
-    );
+    filteredFaqs.every((faq) => openQuestions.includes(faq.id));
 
   const completion = documentChecklist.length
-    ? Math.round(
-        (checkedItems.length / documentChecklist.length) * 100
-      )
+    ? Math.round((checkedItems.length / documentChecklist.length) * 100)
     : 0;
 
-  const whatsappDigits = (
-    supportConfig.whatsappNumber || ""
-  ).replace(/\D/g, "");
+  const whatsappDigits = (supportConfig.whatsappNumber || "").replace(
+    /\D/g,
+    "",
+  );
 
   const emailLink = supportConfig.email
     ? `mailto:${supportConfig.email}?subject=${encodeURIComponent(
-        "Nigeria LTC application support"
+        "LTC application support",
       )}`
     : null;
 
   const whatsappLink = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-        "Hello Nigeria LTC Admissions, I need assistance with my application."
+        "Hello LTC Admissions, I need assistance with my application.",
       )}`
     : null;
 
@@ -180,7 +171,7 @@ export default function HelpSupportPage() {
     setOpenQuestions((current) =>
       current.includes(id)
         ? current.filter((item) => item !== id)
-        : [...current, id]
+        : [...current, id],
     );
   }
 
@@ -190,7 +181,7 @@ export default function HelpSupportPage() {
     setOpenQuestions((current) =>
       allVisibleOpen
         ? current.filter((id) => !visibleIds.includes(id))
-        : [...new Set([...current, ...visibleIds])]
+        : [...new Set([...current, ...visibleIds])],
     );
   }
 
@@ -198,7 +189,7 @@ export default function HelpSupportPage() {
     setCheckedItems((current) =>
       current.includes(id)
         ? current.filter((item) => item !== id)
-        : [...current, id]
+        : [...current, id],
     );
   }
 
@@ -216,14 +207,12 @@ export default function HelpSupportPage() {
           "Ward / Branch:",
           "Application section:",
           "What I need help with:",
-        ].join("\n")
+        ].join("\n"),
       );
 
       setCopied(true);
     } catch {
-      setCopyError(
-        "Copy is unavailable. Use the details listed above."
-      );
+      setCopyError("Copy is unavailable. Use the details listed above.");
     }
   }
 
@@ -250,16 +239,12 @@ export default function HelpSupportPage() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-green-50/85">
-              Find answers about the three-month scholarship
-              programme, campus life, eligibility, and the
-              application process.
+              Find answers about the three-month scholarship programme, campus
+              life, eligibility, and the application process.
             </p>
 
             <div className="relative mx-auto mt-8 max-w-2xl">
-              <label
-                htmlFor="faq-search"
-                className="sr-only"
-              >
+              <label htmlFor="faq-search" className="sr-only">
                 Search frequently asked questions
               </label>
 
@@ -279,9 +264,7 @@ export default function HelpSupportPage() {
                 id="faq-search"
                 type="search"
                 value={query}
-                onChange={(event) =>
-                  setQuery(event.target.value)
-                }
+                onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search dates, travel, BYU-Pathway, work, visitors..."
                 className="w-full rounded-2xl border border-white/20 bg-white py-4 pl-14 pr-5 text-sm text-slate-900 shadow-sm outline-none focus:ring-4 focus:ring-green-300/40"
               />
@@ -310,13 +293,12 @@ export default function HelpSupportPage() {
             </h2>
 
             <p className="mt-4 max-w-3xl text-sm leading-8 text-slate-600">
-              Our Admissions team can guide you through
-              checking your eligibility, submitting your
-              application, and coordinating priesthood
-              leader input.
+              Our Admissions team can guide you through checking your
+              eligibility, submitting your application, and coordinating
+              priesthood leader input.
             </p>
 
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {/* <div className="mt-7 grid gap-4 md:grid-cols-3">
               <ContactCard
                 title="Email Admissions"
                 description="For general questions and application support."
@@ -351,6 +333,10 @@ export default function HelpSupportPage() {
                 }
                 action="Call Admissions"
               />
+            </div> */}
+
+            <div className="mt-7">
+              <AdmissionsContact showIntro={false} />
             </div>
 
             <div className="mt-5 flex flex-col justify-between gap-5 rounded-2xl border border-green-900/10 bg-green-50/60 p-6 sm:flex-row sm:items-center">
@@ -360,30 +346,20 @@ export default function HelpSupportPage() {
                 </h3>
 
                 <p className="mt-2 text-sm leading-7 text-slate-600">
-                  Include your full name, stake or district,
-                  ward or branch, and the application section
-                  you need help with.
+                  Include your full name, stake or district, ward or branch, and
+                  the application section you need help with.
                 </p>
 
                 <p className="mt-2 text-xs leading-6 text-slate-500">
-                  Never include your password or email
-                  verification code.
+                  Never include your password or email verification code.
                 </p>
 
-                <p
-                  role="status"
-                  className="mt-2 text-xs text-green-800"
-                >
-                  {copied
-                    ? "Support message template copied."
-                    : ""}
+                <p role="status" className="mt-2 text-xs text-green-800">
+                  {copied ? "Support message template copied." : ""}
                 </p>
 
                 {copyError && (
-                  <p
-                    role="alert"
-                    className="text-xs text-red-700"
-                  >
+                  <p role="alert" className="text-xs text-red-700">
                     {copyError}
                   </p>
                 )}
@@ -394,9 +370,7 @@ export default function HelpSupportPage() {
                 onClick={copySupportTemplate}
                 className={`shrink-0 self-start rounded-full border border-green-900/20 bg-white px-5 py-3 text-sm font-semibold text-green-900 hover:bg-green-50 sm:self-auto ${focusClass}`}
               >
-                {copied
-                  ? "Copy Again"
-                  : "Copy Message Template"}
+                {copied ? "Copy Again" : "Copy Message Template"}
               </button>
             </div>
           </section>
@@ -441,17 +415,10 @@ export default function HelpSupportPage() {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <p
-                  role="status"
-                  className="text-sm text-slate-500"
-                >
+                <p role="status" className="text-sm text-slate-500">
                   {filteredFaqs.length}{" "}
-                  {filteredFaqs.length === 1
-                    ? "question"
-                    : "questions"}
-                  {query.trim()
-                    ? ` matching “${query.trim()}”`
-                    : ""}
+                  {filteredFaqs.length === 1 ? "question" : "questions"}
+                  {query.trim() ? ` matching “${query.trim()}”` : ""}
                 </p>
 
                 {filteredFaqs.length > 0 && (
@@ -460,25 +427,20 @@ export default function HelpSupportPage() {
                     onClick={toggleVisibleQuestions}
                     className={`rounded text-xs font-semibold text-green-800 underline underline-offset-4 ${focusClass}`}
                   >
-                    {allVisibleOpen
-                      ? "Collapse all"
-                      : "Expand all"}
+                    {allVisibleOpen ? "Collapse all" : "Expand all"}
                   </button>
                 )}
               </div>
 
               <div className="mt-4 space-y-3">
                 {filteredFaqs.map((faq) => {
-                  const isOpen =
-                    openQuestions.includes(faq.id);
+                  const isOpen = openQuestions.includes(faq.id);
 
                   return (
                     <article
                       key={faq.id}
                       className={`overflow-hidden rounded-2xl border ${
-                        isOpen
-                          ? "border-green-900/25"
-                          : "border-slate-200"
+                        isOpen ? "border-green-900/25" : "border-slate-200"
                       }`}
                     >
                       <h3>
@@ -487,9 +449,7 @@ export default function HelpSupportPage() {
                           type="button"
                           aria-expanded={isOpen}
                           aria-controls={`answer-${faq.id}`}
-                          onClick={() =>
-                            toggleQuestion(faq.id)
-                          }
+                          onClick={() => toggleQuestion(faq.id)}
                           className={`flex w-full items-center justify-between gap-5 px-5 py-5 text-left text-sm font-semibold text-green-900 hover:bg-green-50/50 ${focusClass}`}
                         >
                           <span>{faq.question}</span>
@@ -504,9 +464,7 @@ export default function HelpSupportPage() {
                             className="h-4 w-4 shrink-0"
                           >
                             <path d="M5 12h14" />
-                            {!isOpen && (
-                              <path d="M12 5v14" />
-                            )}
+                            {!isOpen && <path d="M12 5v14" />}
                           </svg>
                         </button>
                       </h3>
@@ -517,16 +475,11 @@ export default function HelpSupportPage() {
                         hidden={!isOpen}
                         className="border-t border-slate-100 px-5 pb-5 pt-4 text-sm leading-7 text-slate-600"
                       >
-                        {faq.paragraphs?.map(
-                          (paragraph) => (
-                            <p
-                              key={paragraph}
-                              className="mb-3 last:mb-0"
-                            >
-                              {paragraph}
-                            </p>
-                          )
-                        )}
+                        {faq.paragraphs?.map((paragraph) => (
+                          <p key={paragraph} className="mb-3 last:mb-0">
+                            {paragraph}
+                          </p>
+                        ))}
 
                         {faq.bullets && (
                           <ul className="list-disc space-y-2 pl-5">
@@ -555,8 +508,7 @@ export default function HelpSupportPage() {
                     </h3>
 
                     <p className="mt-3 text-sm leading-7 text-slate-600">
-                      Try another keyword or view all
-                      categories.
+                      Try another keyword or view all categories.
                     </p>
 
                     <button
@@ -591,9 +543,8 @@ export default function HelpSupportPage() {
                 </h2>
 
                 <p className="mt-3 text-xs leading-6 text-slate-500">
-                  Tick each item as you prepare it. This
-                  checklist is for your guidance and does
-                  not submit or verify documents. Selections
+                  Tick each item as you prepare it. This checklist is for your
+                  guidance and does not submit or verify documents. Selections
                   reset when you leave this page.
                 </p>
 
@@ -603,8 +554,7 @@ export default function HelpSupportPage() {
                     className="flex justify-between gap-3 text-xs font-semibold text-slate-600"
                   >
                     <span>
-                      {checkedItems.length} of{" "}
-                      {documentChecklist.length} ready
+                      {checkedItems.length} of {documentChecklist.length} ready
                     </span>
 
                     <span>{completion}%</span>
@@ -624,12 +574,8 @@ export default function HelpSupportPage() {
                       <label className="flex cursor-pointer items-start gap-3">
                         <input
                           type="checkbox"
-                          checked={checkedItems.includes(
-                            item.id
-                          )}
-                          onChange={() =>
-                            toggleChecklist(item.id)
-                          }
+                          checked={checkedItems.includes(item.id)}
+                          onChange={() => toggleChecklist(item.id)}
                           className="mt-1 h-4 w-4 shrink-0 accent-green-900"
                         />
 
@@ -675,33 +621,23 @@ export default function HelpSupportPage() {
 
                 <dl className="mt-4 space-y-4 text-sm">
                   <div>
-                    <dt className="text-slate-500">
-                      Starts
-                    </dt>
+                    <dt className="text-slate-500">Starts</dt>
 
                     <dd className="mt-1 font-semibold text-green-900">
-                      <time dateTime="2027-02-11">
-                        11 February 2027
-                      </time>
+                      <time dateTime="2027-02-11">11 February 2027</time>
                     </dd>
                   </div>
 
                   <div>
-                    <dt className="text-slate-500">
-                      Ends
-                    </dt>
+                    <dt className="text-slate-500">Ends</dt>
 
                     <dd className="mt-1 font-semibold text-green-900">
-                      <time dateTime="2027-05-11">
-                        11 May 2027
-                      </time>
+                      <time dateTime="2027-05-11">11 May 2027</time>
                     </dd>
                   </div>
 
                   <div>
-                    <dt className="text-slate-500">
-                      Duration
-                    </dt>
+                    <dt className="text-slate-500">Duration</dt>
 
                     <dd className="mt-1 font-semibold text-green-900">
                       3 months
@@ -709,9 +645,7 @@ export default function HelpSupportPage() {
                   </div>
 
                   <div>
-                    <dt className="text-slate-500">
-                      Campus
-                    </dt>
+                    <dt className="text-slate-500">Campus</dt>
 
                     <dd className="mt-1 leading-7 text-slate-700">
                       South of Abeokuta, Ogun State
@@ -735,8 +669,7 @@ export default function HelpSupportPage() {
               </h2>
 
               <p className="mt-3 text-sm leading-7 text-green-50/80">
-                Create an account to begin, or sign in
-                to continue.
+                Create an account to begin, or sign in to continue.
               </p>
             </div>
 
@@ -761,10 +694,7 @@ export default function HelpSupportPage() {
 
       <footer className="border-t border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-6 py-7 text-xs text-slate-500 sm:flex-row lg:px-8">
-          <p>
-            © {new Date().getFullYear()} Light Training
-            Centre, Nigeria
-          </p>
+          <p>© {new Date().getFullYear()} Light Training Centre, Nigeria</p>
 
           <p className="font-semibold text-green-900">
             Discover · Grow · Share
@@ -785,9 +715,7 @@ function ContactCard({
 }) {
   return (
     <article className="flex flex-col rounded-2xl border border-slate-200 p-6">
-      <h3 className="text-lg font-semibold text-green-900">
-        {title}
-      </h3>
+      <h3 className="text-lg font-semibold text-green-900">{title}</h3>
 
       <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
         {description}
@@ -803,21 +731,12 @@ function ContactCard({
         <a
           href={href}
           target={external ? "_blank" : undefined}
-          rel={
-            external
-              ? "noopener noreferrer"
-              : undefined
-          }
+          rel={external ? "noopener noreferrer" : undefined}
           className={`mt-5 self-start rounded-full border border-green-900/20 px-5 py-2.5 text-sm font-semibold text-green-900 hover:bg-green-50 ${focusClass}`}
         >
           {action}
 
-          {external && (
-            <span className="sr-only">
-              {" "}
-              (opens a new tab)
-            </span>
-          )}
+          {external && <span className="sr-only"> (opens a new tab)</span>}
         </a>
       ) : (
         <p className="mt-5 text-xs leading-6 text-slate-500">

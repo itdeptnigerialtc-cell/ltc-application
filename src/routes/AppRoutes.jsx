@@ -13,6 +13,7 @@ import AboutPage from "../pages/AboutPage";
 import HelpSupportPage from "../pages/HelpSupportPage";
 import AdminDashboard from "../pages/AdminDashboard";
 import ActivitiesPage from "../pages/ActivitiesPage";
+import FaqPage from "../pages/FaqPage";
 
 import ProtectedRoute from "./ProtectedRoute";
 import RoleRoute from "./RoleRoute";
@@ -25,6 +26,7 @@ export default function AppRoutes() {
       <Route path="/signin" element={<SignInPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/support" element={<HelpSupportPage />} />
+      <Route path="/faq" element={<FaqPage />} />
       <Route path="/activities" element={<ActivitiesPage />} />
 
       <Route

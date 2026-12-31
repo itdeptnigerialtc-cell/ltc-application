@@ -7,7 +7,8 @@ const navigation = [
   { label: "Home", href: "/#process" },
   { label: "Help & Support", href: "/support" },
   { label: "Student Activities", href: "/activities" },
-  { label: "Help & Support", href: "/support" },
+  { label: "Contact -US", href: "/support" },
+   { label: "FAQ", href: "/faq" },
 ];
 
 const focusClass =

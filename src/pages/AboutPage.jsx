@@ -1,9 +1,14 @@
+import alexPhoto from "../assets/images/alex.webp";
 import { Link } from "react-router-dom";
 import PublicHeader from "../components/layout/PublicHeader";
 import classroom from "../assets/images/image2.png";
 import miraclePhoto from "../assets/images/miracle.jpeg";
 import jenniferPhoto from "../assets/images/jennifer.jpeg";
 import inioluwaPhoto from "../assets/images/inioluwa.jpeg";
+import practicalP from "../assets/images/practicalP.jpg";
+import SpiritualDevelopment from "../assets/images/conference.jpeg";
+import couching from "../assets/images/couching.jpeg";
+import service from "../assets/images/service.jpeg";
 
 const campusHighlights = [
   {
@@ -31,25 +36,29 @@ const campusHighlights = [
 
 const experiences = [
   {
-    number: "01",
+    image: practicalP,
+    imageAlt: "",
     title: "Practical Vocational Training",
     description:
       "Hands-on, entry-level skill development paired with scheduled classroom instruction to prepare you for work and self-reliance.",
   },
   {
-    number: "02",
+    image: SpiritualDevelopment,
+    imageAlt: "",
     title: "Spiritual & Gospel Development",
     description:
       "Gospel-centred devotionals, personal study, and a Christ-centred environment designed to help you carry forward the spirit of your mission.",
   },
   {
-    number: "03",
-    title: "Leadership & Mentoring",
+    image: couching,
+    imageAlt: "",
+    title: "Leadership & Couching",
     description:
       "Professional development workshops, one-to-one mentoring, guided feedback, and opportunities for personal reflection.",
   },
   {
-    number: "04",
+    image: service,
+    imageAlt: "",
     title: "Service & Community Life",
     description:
       "Shared residential responsibilities and two hours of daily campus service, Monday–Friday, that build teamwork, stewardship, and lifelong friendships.",
@@ -67,51 +76,32 @@ const values = [
   "Hard Work / Diligence",
 ];
 
-// const testimonials = [
-//   {
-//     name: "Miracle J.",
-//     quote:
-//       "Coming home from a mission can feel overwhelming, and the Nigeria Light Training Center gives you a safe, uplifting environment where you can learn hands-on skills, build good habits, and grow alongside people who genuinely care about your success.",
-//   },
-//   {
-//     name: "Jennifer",
-//     quote:
-//       "I know that the LTC has great plans for returned missionaries, and it's something that can set them up for life, so I will definitely recommend the LTC to anyone.",
-//   },
-//   {
-//     name: "Alex",
-//     quote:
-//       "It provides a supportive environment where returned missionaries can continue to grow spiritually, develop practical life skills, and prepare for education, work, and future responsibilities.",
-//   },
-//   {
-//     name: "Inioluwa",
-//     quote:
-//       "LTC has had a positive impact on my personal, spiritual, and professional growth. I appreciate the support, relationships, and opportunities to learn and serve. I would love to remain connected and give back by contributing to the growth of future cohorts.",
-//   },
-// ];
-
 const testimonials = [
   {
-    name: "Miracle J.",
+    name: "Miracle J. Idowu",
     image: miraclePhoto,
+    objectPosition: "center center",
     quote:
       "Coming home from a mission can feel overwhelming, and the Nigeria Light Training Center gives you a safe, uplifting environment where you can learn hands-on skills, build good habits, and grow alongside people who genuinely care about your success.",
   },
   {
-    name: "Jennifer",
+    name: "Jennifer Faniyan",
     image: jenniferPhoto,
+    objectPosition: "center 20%",
     quote:
       "I know that the LTC has great plans for returned missionaries, and it's something that can set them up for life, so I will definitely recommend the LTC to anyone.",
   },
   {
-    name: "Alex",
-    image: null,
+    name: "Alex Alfred",
+    image: alexPhoto,
+    objectPosition: "center 18%",
     quote:
       "It provides a supportive environment where returned missionaries can continue to grow spiritually, develop practical life skills, and prepare for education, work, and future responsibilities.",
   },
   {
-    name: "Inioluwa",
+    name: "Inioluwa Odukoya",
     image: inioluwaPhoto,
+    objectPosition: "center 10%",
     quote:
       "LTC has had a positive impact on my personal, spiritual, and professional growth. I appreciate the support, relationships, and opportunities to learn and serve. I would love to remain connected and give back by contributing to the growth of future cohorts.",
   },
@@ -222,7 +212,7 @@ export default function AboutPage() {
             <figure className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
               <img
                 src={classroom}
-                alt="Students and a facilitator learning together in a Nigeria LTC classroom"
+                alt="Students and a facilitator learning together in an LTC classroom"
                 width={960}
                 height={720}
                 loading="lazy"
@@ -369,26 +359,75 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="mt-9 grid gap-5 md:grid-cols-2">
+            <div className="mt-9 grid gap-6 xl:grid-cols-2">
               {experiences.map((item) => (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-slate-200 p-6 sm:p-8"
+                  className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-sm font-bold text-green-800"
-                  >
-                    {item.number}
-                  </span>
+                  <div className="grid h-full sm:grid-cols-[minmax(0,1fr)_42%]">
+                    {/* Text on the left */}
+                    <div className="flex flex-col justify-center p-6 sm:p-8">
+                      <h3 className="text-xl font-semibold leading-7 text-green-900">
+                        {item.title}
+                      </h3>
 
-                  <h3 className="mt-5 text-lg font-semibold text-green-900">
-                    {item.title}
-                  </h3>
+                      <p className="mt-4 text-sm leading-7 text-slate-600">
+                        {item.description}
+                      </p>
+                    </div>
 
-                  <p className="mt-3 text-sm leading-8 text-slate-600">
-                    {item.description}
-                  </p>
+                    {/* Image or placeholder on the right */}
+                    <div className="relative min-h-52 border-t border-green-100 bg-green-50 sm:min-h-64 sm:border-l sm:border-t-0">
+                      {item.image ? (
+                        <img
+                          src={item.image}
+                          alt={item.imageAlt || item.title}
+                          width={640}
+                          height={720}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover sm:absolute sm:inset-0 sm:h-full"
+                        />
+                      ) : (
+                        <div className="flex h-full min-h-52 flex-col items-center justify-center bg-gradient-to-br from-green-50 to-emerald-100 px-5 py-8 text-center sm:min-h-64">
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={1.5}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-10 w-10 text-green-700/60"
+                          >
+                            <rect
+                              x="3"
+                              y="3"
+                              width="18"
+                              height="18"
+                              rx="3"
+                            />
+                            <circle
+                              cx="8.5"
+                              cy="8.5"
+                              r="1.5"
+                            />
+                            <path d="m21 15-5-5L6 21" />
+                            <path d="m11 16-3-3-5 5" />
+                          </svg>
+
+                          <p className="mt-4 text-xs font-bold uppercase tracking-wider text-green-800">
+                            Photo coming soon
+                          </p>
+
+                          <p className="mt-2 max-w-44 text-sm leading-6 text-green-900/70">
+                            {item.title}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
@@ -430,65 +469,68 @@ export default function AboutPage() {
 
         <section
           aria-labelledby="testimonials-title"
-          className="px-6 py-14 lg:px-8 lg:py-20"
+          className="bg-slate-50/60 px-6 py-16 lg:px-8 lg:py-24"
         >
           <div className="mx-auto max-w-7xl">
-            <Eyebrow>Testimonials</Eyebrow>
+            <div className="mx-auto max-w-2xl text-center">
+              <Eyebrow>Testimonials</Eyebrow>
 
-            <h2 id="testimonials-title" className={headingClass}>
-              Hear from our community.
-            </h2>
+              <h2 id="testimonials-title" className={headingClass}>
+                Hear from our community.
+              </h2>
 
-            <div className="mt-9 grid gap-5 md:grid-cols-2">
+              <p className="mt-5 text-base leading-8 text-slate-600">
+                Discover what our students have to say about their experiences
+                and growth at the Nigeria Light Training Center.
+              </p>
+            </div>
+
+            <div className="mt-12 grid items-stretch gap-7 sm:grid-cols-2 lg:gap-8">
               {testimonials.map((item) => (
                 <figure
                   key={item.name}
-                  className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:border-green-200 hover:shadow-md motion-reduce:transition-none sm:p-8"
+                  className="group flex h-full flex-col items-center rounded-3xl border border-slate-200 bg-white px-6 py-9 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:border-green-300 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none sm:px-9 sm:py-11"
                 >
+                  {/* Student photograph */}
+                  <div className="relative mb-7">
+                    <img
+                      src={item.image}
+                      alt={`Portrait of ${item.name}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={144}
+                      height={144}
+                      style={{ objectPosition: item.objectPosition }}
+                      className="h-32 w-32 rounded-full border-4 border-white object-cover shadow-md ring-2 ring-green-100 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none sm:h-36 sm:w-36"
+                    />
+                  </div>
+
+                  {/* Decorative quotation mark */}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="h-8 w-8 text-green-200"
+                    className="mb-4 h-9 w-9 text-green-200 transition-colors duration-300 group-hover:text-green-500 motion-reduce:transition-none"
                   >
                     <path d="M5 4a4 4 0 0 0-4 4v6h6v-4H4V8a1 1 0 0 1 1-1h2V4H5Zm12 0a4 4 0 0 0-4 4v6h6v-4h-3V8a1 1 0 0 1 1-1h2V4h-2Z" />
                   </svg>
 
-                  <blockquote className="mt-6 flex-1">
-                    <p className="text-sm leading-8 text-slate-600">
+                  {/* Testimonial quotation */}
+                  <blockquote className="flex flex-1 items-center">
+                    <p className="font-serif text-base italic leading-8 text-slate-600 sm:text-lg">
                       “{item.quote}”
                     </p>
                   </blockquote>
 
-                  <figcaption className="mt-6 flex items-center gap-4 border-t border-slate-100 pt-5">
-                    {item.image ? (
-                      <img
-                        src={item.image}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        width={64}
-                        height={64}
-                        className="h-40 w-40 shrink-0 rounded-full border border-green-100 object-cover object-center ring-4 ring-green-50"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="flex h-40 w-40 shrink-0 items-center justify-center rounded-full bg-green-100 text-lg font-bold text-green-900 ring-4 ring-green-50"
-                      >
-                        {item.name
-                          .trim()
-                          .split(/\s+/)
-                          .slice(0, 2)
-                          .map((part) => part[0])
-                          .join("")
-                          .toUpperCase()}
-                      </span>
-                    )}
-
-                    <span className="text-sm font-bold text-green-900">
+                  {/* Full student name */}
+                  <figcaption className="mt-8 w-full border-t border-slate-100 pt-5">
+                    <p className="text-base font-bold tracking-wide text-green-900">
                       {item.name}
-                    </span>
+                    </p>
+
+                    <p className="mt-1 text-xs font-medium uppercase tracking-[0.15em] text-slate-400">
+                      Nigeria LTC Pioneer Student
+                    </p>
                   </figcaption>
                 </figure>
               ))}
