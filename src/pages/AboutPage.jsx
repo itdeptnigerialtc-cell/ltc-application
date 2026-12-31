@@ -67,29 +67,6 @@ const values = [
   "Hard Work / Diligence",
 ];
 
-// const testimonials = [
-//   {
-//     name: "Miracle J.",
-//     quote:
-//       "Coming home from a mission can feel overwhelming, and the Nigeria Light Training Center gives you a safe, uplifting environment where you can learn hands-on skills, build good habits, and grow alongside people who genuinely care about your success.",
-//   },
-//   {
-//     name: "Jennifer",
-//     quote:
-//       "I know that the LTC has great plans for returned missionaries, and it's something that can set them up for life, so I will definitely recommend the LTC to anyone.",
-//   },
-//   {
-//     name: "Alex",
-//     quote:
-//       "It provides a supportive environment where returned missionaries can continue to grow spiritually, develop practical life skills, and prepare for education, work, and future responsibilities.",
-//   },
-//   {
-//     name: "Inioluwa",
-//     quote:
-//       "LTC has had a positive impact on my personal, spiritual, and professional growth. I appreciate the support, relationships, and opportunities to learn and serve. I would love to remain connected and give back by contributing to the growth of future cohorts.",
-//   },
-// ];
-
 const testimonials = [
   {
     name: "Miracle J.",
