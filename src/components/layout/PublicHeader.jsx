@@ -1,11 +1,13 @@
 import { useRef, useState } from "react";
 import logo from "../../assets/images/ltc-logo.jpeg";
 
+
 const navigation = [
   { label: "About Nigeria LTC", href: "/about" },
   { label: "Home", href: "/#process" },
   { label: "Help & Support", href: "/support" },
   { label: "Student Activities", href: "/activities" },
+  { label: "Help & Support", href: "/support" },
 ];
 
 const focusClass =
