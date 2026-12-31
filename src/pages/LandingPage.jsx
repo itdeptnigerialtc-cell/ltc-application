@@ -2,6 +2,7 @@ import PublicHeader from "../components/layout/PublicHeader";
 import amirpic from "../assets/images/amirpic.jpeg";
 import applyImg from "../assets/images/application_img.png";
 import classroom from "../assets/images/image.png";
+import whatsappQr from "../assets/images/ltc-whatsapp-qr.png";
 
 const admissionSteps = [
   {
@@ -89,9 +90,9 @@ export default function LandingPage() {
 
             <p className="mt-7 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
               A fully funded residential scholarship program—covering tuition,
-              housing, and meals—helping <strong>YSA</strong> returned missionaries build spiritual
-              strength, practical vocational skills, and self-reliance at the
-              Nigeria Light Training Center.
+              housing, and meals—helping <strong>YSA</strong> returned
+              missionaries build spiritual strength, practical vocational
+              skills, and self-reliance at the Nigeria Light Training Center.
             </p>
 
             <div className="mt-10 flex w-full flex-col justify-center gap-4 sm:w-auto sm:flex-row">
@@ -168,8 +169,9 @@ export default function LandingPage() {
 
               <div className="rounded-2xl border border-ltc-green/20 p-6 sm:p-8 lg:p-10">
                 <p className="max-w-2xl text-lg leading-8 text-slate-700">
-                  The Nigeria Light Training Center (LTC) walks alongside returned
-                  missionaries during the pivotal months after their mission.
+                  The Nigeria Light Training Center (LTC) walks alongside{" "}
+                  <strong>YSA</strong> returned missionaries during the pivotal
+                  months after their mission.
                 </p>
 
                 <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600">
@@ -242,8 +244,8 @@ export default function LandingPage() {
                 </h2>
 
                 <p className="mt-6 max-w-xl text-base leading-8 text-slate-600">
-                  This isn’t just an application, it’s your opportunity to earn a
-                  scholarship and invest in your future. Our simple three-step
+                  This isn’t just an application, it’s your opportunity to earn
+                  a scholarship and invest in your future. Our simple three-step
                   process helps us learn who you are, how you served, and how
                   LTC can equip you for self-reliance and meaningful leadership.
                 </p>
@@ -366,10 +368,8 @@ export default function LandingPage() {
                   </h3>
 
                   <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-600">
-                    For YSA returned missionaries aged 20–30, typically
-                    within two years of completing their mission, who are
-                    available to live and learn on campus full-time for up to
-                    nine months.
+                    For YSA returned missionaries aged 20–30, who are available
+                    to live and learn on campus full-time.
                   </p>
 
                   <p className="mt-3 text-xs font-medium leading-6 text-slate-500">
@@ -382,29 +382,109 @@ export default function LandingPage() {
         </section>
 
         {/* Help and support */}
-        <section id="support" className="scroll-mt-32">
+       
+
+        <section
+          id="support"
+          aria-labelledby="support-title"
+          className="scroll-mt-32"
+        >
           <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-            <div className="flex flex-col justify-between gap-8 rounded-3xl bg-green-50 p-8 sm:p-12 lg:flex-row lg:items-center">
+            <div className="grid gap-10 rounded-3xl border border-green-100 bg-green-50 p-8 sm:p-12 lg:grid-cols-[1fr_auto] lg:items-center">
+              {/* Contact information */}
               <div>
                 <Eyebrow>Here to help</Eyebrow>
 
-                <h2 className="mt-4 font-serif text-3xl font-bold text-ltc-green">
+                <h2
+                  id="support-title"
+                  className="mt-4 font-serif text-3xl font-bold text-ltc-green"
+                >
                   Have a question before you apply?
                 </h2>
 
                 <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">
-                  Questions about eligibility, your mission certificate, or the
-                  application steps? Reach our Admissions Team by email or
-                  WhatsApp—we are here to walk you through it.
+                  For questions about eligibility, required documents, or the
+                  application process, contact the Nigeria Light Training Center
+                  Admissions Team by email, phone, or WhatsApp.
                 </p>
+
+                <address className="mt-6 space-y-4 not-italic">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-green-800">
+                      Email Admissions
+                    </p>
+
+                    <a
+                      href="mailto:admission@nigerialtc.org"
+                      className={`mt-1 inline-block break-all rounded text-base font-semibold text-green-900 underline decoration-green-900/30 underline-offset-4 hover:decoration-green-900 ${focusClass}`}
+                    >
+                      admission@nigerialtc.org
+                    </a>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-green-800">
+                      Call Admissions
+                    </p>
+
+                    <a
+                      href="tel:+2348031147057"
+                      className={`mt-1 inline-block rounded text-base font-semibold text-green-900 underline decoration-green-900/30 underline-offset-4 hover:decoration-green-900 ${focusClass}`}
+                    >
+                      +234 803 114 7057
+                    </a>
+                  </div>
+                </address>
+
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href="mailto:admission@nigerialtc.org"
+                    className={`inline-flex items-center justify-center rounded-full bg-ltc-green px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-900 ${focusClass}`}
+                  >
+                    Email Admissions
+                  </a>
+
+                  <a
+                    href="https://wa.me/message/7UN7VN7UUIEMF1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center justify-center rounded-full border border-green-800 px-6 py-3 text-sm font-semibold text-green-900 transition-colors hover:bg-white ${focusClass}`}
+                  >
+                    Chat on WhatsApp
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
               </div>
 
-              <a
-                href="mailto:admission@nigerialtc.org"
-                className={`self-start rounded-full bg-ltc-green px-7 py-4 text-sm font-semibold text-white transition hover:bg-green-900 lg:shrink-0 ${focusClass}`}
-              >
-                Contact Admissions
-              </a>
+              {/* WhatsApp QR code */}
+              <figure className="mx-auto w-full max-w-xs rounded-2xl border border-green-100 bg-white p-6 text-center shadow-sm lg:mx-0">
+                <p className="text-lg font-bold text-green-900">
+                  Connect on WhatsApp
+                </p>
+
+                <a
+                  href="https://wa.me/message/7UN7VN7UUIEMF1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open the Nigeria Light Training Center WhatsApp chat in a new tab"
+                  className={`mx-auto mt-4 block w-fit rounded-xl ${focusClass}`}
+                >
+                  <img
+                    src={whatsappQr}
+                    alt="QR code linking to the Nigeria Light Training Center WhatsApp chat"
+                    width={220}
+                    height={220}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-52 max-w-full"
+                  />
+                </a>
+
+                <figcaption className="mt-4 text-sm leading-6 text-slate-600">
+                  Scan with your phone’s camera or use the WhatsApp button to
+                  start a conversation.
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
