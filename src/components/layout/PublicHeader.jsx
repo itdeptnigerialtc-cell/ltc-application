@@ -4,8 +4,7 @@ import logo from "../../assets/images/ltc-logo.jpeg";
 
 const navigation = [
   { label: "About Nigeria LTC", href: "/about" },
-  { label: "Home", href: "/#process" },
-  { label: "Help & Support", href: "/support" },
+  { label: "Home", href: "/" },
   { label: "Student Activities", href: "/activities" },
   { label: "Contact -US", href: "/support" },
    { label: "FAQ", href: "/faq" },
