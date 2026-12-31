@@ -168,7 +168,7 @@ export default function LandingPage() {
 
               <div className="rounded-2xl border border-ltc-green/20 p-6 sm:p-8 lg:p-10">
                 <p className="max-w-2xl text-lg leading-8 text-slate-700">
-                  The Nigeria Light Training Center (LTC) walks alongside returned
+                  The Nigeria Light Training Center (LTC) walks alongside <strong>YSA</strong> returned
                   missionaries during the pivotal months after their mission.
                 </p>
 
@@ -366,10 +366,8 @@ export default function LandingPage() {
                   </h3>
 
                   <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-600">
-                    For YSA returned missionaries aged 20–30, typically
-                    within two years of completing their mission, who are
-                    available to live and learn on campus full-time for up to
-                    nine months.
+                    For YSA returned missionaries aged 20–30, who are
+                    available to live and learn on campus full-time.
                   </p>
 
                   <p className="mt-3 text-xs font-medium leading-6 text-slate-500">
