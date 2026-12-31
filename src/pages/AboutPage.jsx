@@ -1,11 +1,14 @@
-
+import alexPhoto from "../assets/images/alex.webp";
 import { Link } from "react-router-dom";
 import PublicHeader from "../components/layout/PublicHeader";
 import classroom from "../assets/images/image2.png";
 import miraclePhoto from "../assets/images/miracle.jpeg";
 import jenniferPhoto from "../assets/images/jennifer.jpeg";
 import inioluwaPhoto from "../assets/images/inioluwa.jpeg";
-import alexPhoto from "../assets/images/alex.webp";
+import practicalP from "../assets/images/practicalP.jpg";
+import SpiritualDevelopment from "../assets/images/conference.jpeg";
+import couching from "../assets/images/couching.jpeg";
+import service from "../assets/images/service.jpeg";
 
 const campusHighlights = [
   {
@@ -33,25 +36,29 @@ const campusHighlights = [
 
 const experiences = [
   {
-    number: "01",
+    image: practicalP,
+    imageAlt: "",
     title: "Practical Vocational Training",
     description:
       "Hands-on, entry-level skill development paired with scheduled classroom instruction to prepare you for work and self-reliance.",
   },
   {
-    number: "02",
+    image: SpiritualDevelopment,
+    imageAlt: "",
     title: "Spiritual & Gospel Development",
     description:
       "Gospel-centred devotionals, personal study, and a Christ-centred environment designed to help you carry forward the spirit of your mission.",
   },
   {
-    number: "03",
-    title: "Leadership & Mentoring",
+    image: couching,
+    imageAlt: "",
+    title: "Leadership & Couching",
     description:
       "Professional development workshops, one-to-one mentoring, guided feedback, and opportunities for personal reflection.",
   },
   {
-    number: "04",
+    image: service,
+    imageAlt: "",
     title: "Service & Community Life",
     description:
       "Shared residential responsibilities and two hours of daily campus service, Monday–Friday, that build teamwork, stewardship, and lifelong friendships.",
@@ -352,26 +359,75 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="mt-9 grid gap-5 md:grid-cols-2">
+            <div className="mt-9 grid gap-6 xl:grid-cols-2">
               {experiences.map((item) => (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-slate-200 p-6 sm:p-8"
+                  className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-sm font-bold text-green-800"
-                  >
-                    {item.number}
-                  </span>
+                  <div className="grid h-full sm:grid-cols-[minmax(0,1fr)_42%]">
+                    {/* Text on the left */}
+                    <div className="flex flex-col justify-center p-6 sm:p-8">
+                      <h3 className="text-xl font-semibold leading-7 text-green-900">
+                        {item.title}
+                      </h3>
 
-                  <h3 className="mt-5 text-lg font-semibold text-green-900">
-                    {item.title}
-                  </h3>
+                      <p className="mt-4 text-sm leading-7 text-slate-600">
+                        {item.description}
+                      </p>
+                    </div>
 
-                  <p className="mt-3 text-sm leading-8 text-slate-600">
-                    {item.description}
-                  </p>
+                    {/* Image or placeholder on the right */}
+                    <div className="relative min-h-52 border-t border-green-100 bg-green-50 sm:min-h-64 sm:border-l sm:border-t-0">
+                      {item.image ? (
+                        <img
+                          src={item.image}
+                          alt={item.imageAlt || item.title}
+                          width={640}
+                          height={720}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover sm:absolute sm:inset-0 sm:h-full"
+                        />
+                      ) : (
+                        <div className="flex h-full min-h-52 flex-col items-center justify-center bg-gradient-to-br from-green-50 to-emerald-100 px-5 py-8 text-center sm:min-h-64">
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={1.5}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-10 w-10 text-green-700/60"
+                          >
+                            <rect
+                              x="3"
+                              y="3"
+                              width="18"
+                              height="18"
+                              rx="3"
+                            />
+                            <circle
+                              cx="8.5"
+                              cy="8.5"
+                              r="1.5"
+                            />
+                            <path d="m21 15-5-5L6 21" />
+                            <path d="m11 16-3-3-5 5" />
+                          </svg>
+
+                          <p className="mt-4 text-xs font-bold uppercase tracking-wider text-green-800">
+                            Photo coming soon
+                          </p>
+
+                          <p className="mt-2 max-w-44 text-sm leading-6 text-green-900/70">
+                            {item.title}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
@@ -411,7 +467,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Testimonials */}
         <section
           aria-labelledby="testimonials-title"
           className="bg-slate-50/60 px-6 py-16 lg:px-8 lg:py-24"
