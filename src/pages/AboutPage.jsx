@@ -149,7 +149,7 @@ export default function AboutPage() {
 
           <div className="mx-auto max-w-7xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-200">
-              About LTC Nigeria
+              About The Nigeria LTC
             </p>
 
             <h1
@@ -203,7 +203,7 @@ export default function AboutPage() {
               </p>
 
               <p className="mt-4 text-base leading-8 text-slate-600">
-                The months after a full-time mission are a defining window. LTC
+                The months after a full-time mission are a defining window. The Nigeria LTC
                 walks alongside YSA returned missionaries in a spirit-led
                 environment—helping them discover their God-given light, become
                 self-reliant, lead with purpose, and fulfil their divine
@@ -213,7 +213,7 @@ export default function AboutPage() {
               <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
                 <p className="text-sm leading-7 text-slate-600">
                   EGG is not affiliated with The Church of Jesus Christ of
-                  Latter-day Saints. LTC is guided by principles consistent with
+                  Latter-day Saints. The Nigeria LTC is guided by principles consistent with
                   the teachings of the Church.
                 </p>
               </div>
@@ -334,7 +334,7 @@ export default function AboutPage() {
                       Application deadline
                     </p>
                     <p className="mt-2 font-semibold text-green-900">
-                      <time dateTime="2027-01-18">January 18, 2027</time>
+                      <time dateTime="2027-01-18">January 22, 2027</time>
                     </p>
                   </div>
 
@@ -364,7 +364,7 @@ export default function AboutPage() {
               </h2>
 
               <p className="mt-5 text-base leading-8 text-slate-600">
-                Learning at LTC reaches beyond the classroom, supporting
+                Learning at the Nigeria LTC reaches beyond the classroom, supporting
                 spiritual, intellectual, social, and physical development.
               </p>
             </div>
