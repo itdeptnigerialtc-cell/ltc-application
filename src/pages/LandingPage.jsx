@@ -2,7 +2,10 @@ import PublicHeader from "../components/layout/PublicHeader";
 import amirpic from "../assets/images/amirpic.jpeg";
 import applyImg from "../assets/images/application_img.png";
 import classroom from "../assets/images/image.png";
+import meetteam from "../assets/images/meetourteam.jpeg";
+import getReady1 from "../assets/images/getready1.png";
 import AdmissionsContact from "../components/support/AdmissionsContact";
+
 
 const admissionSteps = [
   {
@@ -16,7 +19,7 @@ const admissionSteps = [
   {
     number: 2,
     label: "Your conversation",
-    image: classroom,
+    image: meetteam,
     title: "Meet with our team",
     description:
       "Meet with our Admissions Committee for a 20-minute virtual Zoom conversation while we gather input from your priesthood leaders.",
@@ -24,7 +27,7 @@ const admissionSteps = [
   {
     number: 3,
     label: "Your next chapter",
-    image: classroom,
+    image: getReady1,
     title: "Prepare for your next chapter",
     description:
       "If selected and approved, complete your acceptance requirements, ecclesiastical endorsements and orientation.",
