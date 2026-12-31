@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import CandidateSidebar from "../components/layout/CandidateSidebar";
@@ -529,7 +530,7 @@ function InterviewCard({ data, error, onRefresh }) {
           {["unbooked", "canceled"].includes(state.kind) && (
             <p className="mt-4 text-xs leading-6 text-slate-500">
               When booking, use the same email address as
-              your LTC account. Already booked? Keep your
+              your Nigeria LTC account. Already booked? Keep your
               Calendly confirmation and refresh below.
               If your appointment is missing, contact
               Admissions before booking again.
@@ -702,7 +703,7 @@ export default function CandidateDashboard() {
         title: "Application status updated",
         dot: "bg-slate-400",
         paragraphs: [
-          "Your application has moved to another stage. Please check for updates from LTC Admissions.",
+          "Your application has moved to another stage. Please check for updates from Nigeria LTC Admissions.",
         ],
       }
     : null;
@@ -798,7 +799,7 @@ export default function CandidateDashboard() {
                 <p>
                   Welcome,{" "}
                   <span className="font-semibold text-slate-800">
-                    {profile.full_name || "LTC Applicant"}
+                    {profile.full_name || "Nigeria LTC Applicant"}
                   </span>
                   .
                 </p>
@@ -935,14 +936,3 @@ export default function CandidateDashboard() {
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-

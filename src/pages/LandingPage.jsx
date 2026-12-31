@@ -1,3 +1,4 @@
+
 import PublicHeader from "../components/layout/PublicHeader";
 import amirpic from "../assets/images/amirpic.jpeg";
 import applyImg from "../assets/images/application_img.png";
@@ -14,7 +15,7 @@ const admissionSteps = [
     image: applyImg,
     title: "Introduce yourself",
     description:
-      "Complete your application in your own words and share a 2-minute video introducing yourself and why you feel called to join LTC.",
+      "Complete your application in your own words and share a 2-minute video introducing yourself and why you feel called to join Nigeria LTC.",
   },
   {
     number: 2,
@@ -250,7 +251,7 @@ export default function LandingPage() {
                   This isn’t just an application, it’s your opportunity to earn
                   a scholarship and invest in your future. Our simple three-step
                   process helps us learn who you are, how you served, and how
-                  LTC can equip you for self-reliance and meaningful leadership.
+                  Nigeria LTC can equip you for self-reliance and meaningful leadership.
                 </p>
 
                 <div className="mt-7 inline-flex items-center gap-3 rounded-full border border-ltc-green/15 bg-ltc-green/5 px-4 py-2">
@@ -367,7 +368,7 @@ export default function LandingPage() {
                     id="eligibility-title"
                     className="text-base font-bold text-ltc-green"
                   >
-                    Is LTC the next step for you?
+                    Is Nigeria LTC the next step for you?
                   </h3>
 
                   <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-600">

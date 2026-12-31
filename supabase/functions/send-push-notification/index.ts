@@ -149,7 +149,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     // 7. Prepare the push notification.
     const message = JSON.stringify({
-      title: notification.title || "LTC App",
+      title: notification.title || "Nigeria LTC App",
       body: notification.body || "You have a new notification.",
       url: notification.target_url || "/candidate/dashboard",
       notificationId: notification.id,

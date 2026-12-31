@@ -1,3 +1,4 @@
+
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../components/layout/AuthLayout";
@@ -65,7 +66,7 @@ export default function SignInPage() {
 
       if (!destination) {
         throw new Error(
-          "A dashboard is not available for your account role yet. Please contact LTC Admissions."
+          "A dashboard is not available for your account role yet. Please contact Nigeria LTC Admissions."
         );
       }
 
@@ -155,7 +156,7 @@ export default function SignInPage() {
       </div>
 
       <p className="mt-6 border-t border-slate-100 pt-6 text-center text-sm text-slate-600">
-        Get started with LTC?{" "}
+        Get started with Nigeria LTC?{" "}
         <Link
           to="/signup"
           className="font-semibold text-green-800 underline underline-offset-4"

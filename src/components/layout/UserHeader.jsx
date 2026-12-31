@@ -30,7 +30,7 @@ export default function UserHeader({
   const [photoOverride, setPhotoOverride] = useState(null);
   const [photo, setPhoto] = useState(null);
 
-  const name = profile.full_name?.trim() || "LTC Applicant";
+  const name = profile.full_name?.trim() || "Nigeria LTC Applicant";
 
   const initials = name
     .split(/\s+/)

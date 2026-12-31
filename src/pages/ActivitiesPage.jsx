@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import PublicHeader from "../components/layout/PublicHeader";
@@ -19,7 +20,7 @@ const PHOTOS = [
     title: "Growing Together",
     caption:
       "A community of YSA returned missionaries learning, serving, and building friendships together.",
-    alt: "LTC campus community",
+    alt: "Nigeria LTC campus community",
     src: groupPhoto,
   },
   {
@@ -28,7 +29,7 @@ const PHOTOS = [
     title: "Faith & Fellowship",
     caption:
       "Gospel-centred gatherings create opportunities to strengthen faith and encourage one another.",
-    alt: "LTC devotional gathering",
+    alt: "Nigeria LTC devotional gathering",
     src: devotionalPhoto,
   },
   {
@@ -37,7 +38,7 @@ const PHOTOS = [
     title: "Time to Connect",
     caption:
       "Shared games and activities give students space to recharge, connect, and enjoy campus life.",
-    alt: "LTC games and fellowship activity",
+    alt: "Nigeria LTC games and fellowship activity",
     src: gamesPhoto,
   },
   {
@@ -46,7 +47,7 @@ const PHOTOS = [
     title: "Friendship in Every Moment",
     caption:
       "Community activities bring students together through participation, laughter, and teamwork.",
-    alt: "LTC community games activity",
+    alt: "Nigeria LTC community games activity",
     src: fellowshipPhoto,
   },
   {
@@ -55,7 +56,7 @@ const PHOTOS = [
     title: "Heritage in Motion",
     caption:
       "Dance and cultural activities celebrate heritage, creativity, and community.",
-    alt: "LTC dance activity",
+    alt: "Nigeria LTC dance activity",
     src: dancingPhoto,
   },
   {
@@ -64,7 +65,7 @@ const PHOTOS = [
     title: "Stories That Bring Us Together",
     caption:
       "Drama creates opportunities for creative expression, teamwork, and shared learning.",
-    alt: "LTC drama activity",
+    alt: "Nigeria LTC drama activity",
     src: dramaPhoto,
   },
   {
@@ -73,7 +74,7 @@ const PHOTOS = [
     title: "Teamwork on the Pitch",
     caption:
       "Friendly matches on the campus field give students a chance to stay active, blow off steam, and build brotherhood through healthy competition.",
-    alt: "LTC campus football match",
+    alt: "Nigeria LTC campus football match",
     src: footballPhoto,
   },
   {
@@ -82,7 +83,7 @@ const PHOTOS = [
     title: "Together in Harmony",
     caption:
       "Music brings students together through shared participation, encouragement, and connection.",
-    alt: "LTC music activity",
+    alt: "Nigeria LTC music activity",
     src: musicPhoto,
   },
 ];
@@ -382,7 +383,7 @@ export default function ActivitiesPage() {
 
                 <p className="mt-3 text-sm text-slate-600">
                   A glimpse of service, faith, and friendship
-                  at LTC.
+                  at Nigeria LTC.
                 </p>
               </div>
 
@@ -562,7 +563,7 @@ export default function ActivitiesPage() {
                   "Program Essentials",
                   "Explore vocational training, whole-person growth, and campus service.",
                   "/about",
-                  "About LTC",
+                  "About Nigeria LTC",
                 ],
                 [
                   "Campus Living",
@@ -615,7 +616,7 @@ export default function ActivitiesPage() {
               id="next-step-title"
               className="font-serif text-3xl font-bold sm:text-4xl"
             >
-              Picture Yourself at LTC
+              Picture Yourself at Nigeria LTC
             </h2>
 
             <p className="mt-5 leading-8 text-green-50">

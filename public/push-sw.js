@@ -8,7 +8,7 @@ self.addEventListener("push", (event) => {
     console.error("Unable to parse push notification:", error);
   }
 
-  const title = payload.title || "LTC App";
+  const title = payload.title || "Nigeria LTC App";
 
   const options = {
     body: payload.body || "You have a new notification.",
@@ -34,7 +34,7 @@ self.addEventListener("notificationclick", (event) => {
     self.location.origin
   );
 
-  // Only allow navigation within the LTC App website.
+  // Only allow navigation within the Nigeria LTC App website.
   if (targetUrl.origin !== self.location.origin) {
     return;
   }

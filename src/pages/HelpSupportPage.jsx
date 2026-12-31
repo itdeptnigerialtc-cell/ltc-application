@@ -1,3 +1,4 @@
+
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PublicHeader from "../components/layout/PublicHeader";
@@ -25,7 +26,7 @@ const faqs = [
   {
     id: "campus-travel",
     category: "campus",
-    question: "How will I get to the LTC campus if accepted?",
+    question: "How will I get to the Nigeria LTC campus if accepted?",
     paragraphs: [
       "Students are to handle their travel to and from the campus located south of Abeokuta, Ogun State.",
     ],
@@ -35,7 +36,7 @@ const faqs = [
     category: "campus",
     question: "How safe is the campus for me?",
     paragraphs: [
-      "The campus has 24/7 security personnel who are actively engaged in monitoring the day-to-day activities on the campus. We also have armed vigilantes and a functioning police station located next to the LTC campus.",
+      "The campus has 24/7 security personnel who are actively engaged in monitoring the day-to-day activities on the campus. We also have armed vigilantes and a functioning police station located next to the Nigeria LTC campus.",
     ],
   },
   {
@@ -60,7 +61,7 @@ const faqs = [
     id: "outside-employment",
     category: "eligibility",
     question:
-      "I have a remote or local job. Can I work remotely on some days and still attend LTC?",
+      "I have a remote or local job. Can I work remotely on some days and still attend Nigeria LTC?",
     paragraphs: [
       "No, outside employment or remote work is not permitted during your time in the program. We enforce a strict policy on outside work so participants can fully dedicate themselves to campus learning and activities.",
     ],
@@ -106,7 +107,7 @@ const faqs = [
     question:
       "What are the expectations regarding personal conduct and standards?",
     paragraphs: [
-      "You will be expected to maintain high standards of personal conduct, respect others, follow campus policy, and contribute to a safe and Christ-centred environment. Serious or repeated violations of LTC policies may result in removal from the program through the Student Disciplinary Committee.",
+      "You will be expected to maintain high standards of personal conduct, respect others, follow campus policy, and contribute to a safe and Christ-centred environment. Serious or repeated violations of Nigeria LTC policies may result in removal from the program through the Student Disciplinary Committee.",
     ],
   },
 ];
@@ -199,7 +200,7 @@ export default function HelpSupportPage() {
     try {
       await navigator.clipboard.writeText(
         [
-          "Hello LTC Admissions,",
+          "Hello Nigeria LTC Admissions,",
           "",
           "Full name:",
           "Stake / District:",

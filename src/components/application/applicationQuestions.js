@@ -26,7 +26,7 @@ export const REFLECTION_QUESTIONS = [
   ],
   [
     "challenges_to_overcome",
-    "What specific challenges do you hope to overcome during your time at LTC?",
+    "What specific challenges do you hope to overcome during your time at Nigeria LTC?",
   ],
   [
     "current_goals",
@@ -38,7 +38,7 @@ export const REFLECTION_QUESTIONS = [
   ],
   [
     "motivation",
-    "Why do you want to participate in the LTC program?",
+    "Why do you want to participate in the Nigeria LTC program?",
   ],
 ];
 
@@ -99,7 +99,7 @@ export const CERTIFICATE_STATUS_OPTIONS = [
 ];
 
 export const LEADER_CONTACT_AUTHORIZATION =
-  "For evaluation and recommendation purposes, I authorize the LTC Admissions Team to contact my Bishop / Branch President, Stake / District President, and former Mission President.";
+  "For evaluation and recommendation purposes, I authorize the Nigeria LTC Admissions Team to contact my Bishop / Branch President, Stake / District President, and former Mission President.";
 
 export const DOCUMENT_BUCKET = "application-documents";
 export const MAX_DOCUMENT_SIZE = 5 * 1024 * 1024;
@@ -580,7 +580,7 @@ export function validateAdditionalStep(step, answers, today) {
       education.current_student === "yes" &&
       !["yes", "no"].includes(education.willing_to_pause_pathway)
     ) {
-      return "Please tell us whether you would be willing to pause your BYU-Pathway Worldwide studies if selected for the LTC programme.";
+      return "Please tell us whether you would be willing to pause your BYU-Pathway Worldwide studies if selected for the Nigeria LTC programme.";
     }
 
     const vocationalChoices = VOCATIONAL_CHOICE_FIELDS.map(

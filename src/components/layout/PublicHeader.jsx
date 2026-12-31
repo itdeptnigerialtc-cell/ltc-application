@@ -3,7 +3,9 @@ import logo from "../../assets/images/ltc-logo.jpeg";
 
 
 const navigation = [
-  { label: "About LTC", href: "/about" },
+  { label: "About Nigeria LTC", href: "/about" },
+  { label: "Home", href: "/#process" },
+  { label: "Help & Support", href: "/support" },
   { label: "Student Activities", href: "/activities" },
   { label: "Contact -US", href: "/support" },
    { label: "FAQ", href: "/faq" },
@@ -54,9 +56,9 @@ export default function PublicHeader() {
             ) : (
               <span
                 aria-hidden="true"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-green-900 font-serif text-lg font-bold text-white sm:h-12 sm:w-12"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-green-900 font-serif text-sm font-bold text-white sm:h-12 sm:w-12"
               >
-                LTC
+                NLTC
               </span>
             )}
 
