@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: "prompt",
 
       manifest: {
-        name: "LTC App",
-        short_name: "LTC App",
+        name: "Nigeria LTC App",
+        short_name: "Nigeria LTC",
         description: "Nigeria Light Training Center Application",
         start_url: "/",
         scope: "/",

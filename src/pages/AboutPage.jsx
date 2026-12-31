@@ -222,7 +222,7 @@ export default function AboutPage() {
             <figure className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
               <img
                 src={classroom}
-                alt="Students and a facilitator learning together in an LTC classroom"
+                alt="Students and a facilitator learning together in a Nigeria LTC classroom"
                 width={960}
                 height={720}
                 loading="lazy"

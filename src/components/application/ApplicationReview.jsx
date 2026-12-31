@@ -298,7 +298,7 @@ function buildReviewSections({
       ...(personal.has_ltc_connection === "yes"
         ? [
             row(
-              "Full names of LTC staff you know",
+              "Full names of Nigeria LTC staff you know",
               personal.ltc_connection_names,
               true
             ),
@@ -393,11 +393,15 @@ function buildReviewSections({
             ),
             ...VOCATIONAL_CHOICE_FIELDS.map(([key, label]) =>
               row(
-                "Vocational skill — " + label + (key === "vocational_third_choice" ? " (optional)" : ""),
-                key === "vocational_third_choice" && !education[key] ? "Not selected" : choiceLabel(
-                  education[key],
-                  VOCATIONAL_SKILL_OPTIONS
-                )
+                "Vocational skill — " +
+                  label +
+                  (key === "vocational_third_choice" ? " (optional)" : ""),
+                key === "vocational_third_choice" && !education[key]
+                  ? "Not selected"
+                  : choiceLabel(
+                      education[key],
+                      VOCATIONAL_SKILL_OPTIONS
+                    )
               )
             ),
 

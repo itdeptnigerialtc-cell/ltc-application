@@ -571,10 +571,10 @@ export default function ApplicationAdditionalSteps({
 
         {education.current_student === "yes" && (
           <Question
-            label="If selected for the LTC programme, would you be willing to pause your BYU-Pathway Worldwide studies for the duration of the programme?"
+            label="If selected for the Nigeria LTC programme, would you be willing to pause your BYU-Pathway Worldwide studies for the duration of the programme?"
             required
             options={yesNo}
-            hint="The LTC programme requires full-time participation for three months."
+            hint="The Nigeria LTC programme requires full-time participation for three months."
             {...field("education", "willing_to_pause_pathway")}
           />
         )}
@@ -768,7 +768,7 @@ export default function ApplicationAdditionalSteps({
             />
 
             <Question
-              label="I have discussed the LTC Three-Month Scholarship Program with my parent or guardian, and they have approved me to apply."
+              label="I have discussed the Nigeria LTC Three-Month Scholarship Program with my parent or guardian, and they have approved me to apply."
               required
               options={yesNo}
               {...field("declarations", "guardian_approval")}
@@ -811,7 +811,7 @@ export default function ApplicationAdditionalSteps({
 
               <a
                 href={`${import.meta.env.BASE_URL}documents/ltc-parent-guardian-consent.pdf`}
-                download="LTC-Parent-Guardian-Consent-Form.pdf"
+                download="Nigeria-LTC-Parent-Guardian-Consent-Form.pdf"
                 className="mt-5 inline-flex items-center gap-2 rounded-full bg-green-900 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 focus-visible:ring-offset-2"
               >
                 <svg

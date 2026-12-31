@@ -38,7 +38,7 @@ export const documentChecklist = [
     id: "introduction-video",
     label: "A short introduction video",
     description:
-      "Prepare a Loom video of no more than two minutes introducing yourself and explaining why you should be considered for LTC.",
+      "Prepare a Loom video of no more than two minutes introducing yourself and explaining why you should be considered for Nigeria LTC.",
   },
 ];
 
@@ -57,7 +57,7 @@ export const faqs = [
     question: "What is the Nigeria Light Training Center?",
     paragraphs: [
       "The Nigeria Light Training Center is a Christ-centred residential learning community that helps YSA returned missionaries build spiritual strength, practical skills, leadership, and self-reliance.",
-      "LTC’s full programme vision is a nine-month residential scholarship experience. Check the published requirements for your chosen intake, as interim cohorts may have a different duration.",
+      "Nigeria LTC’s full programme vision is a nine-month residential scholarship experience. Check the published requirements for your chosen intake, as interim cohorts may have a different duration.",
     ],
   },
   {
@@ -73,7 +73,7 @@ export const faqs = [
     category: "programme",
     question: "When do upcoming cohorts begin?",
     paragraphs: [
-      "LTC admits students in cohorts. Confirmed start dates are shown in the cohort information panel on this page. If dates are not yet published, contact Admissions before making travel or other commitments.",
+      "Nigeria LTC admits students in cohorts. Confirmed start dates are shown in the cohort information panel on this page. If dates are not yet published, contact Admissions before making travel or other commitments.",
     ],
   },
   {

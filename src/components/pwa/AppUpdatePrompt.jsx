@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
@@ -46,7 +47,7 @@ export default function AppUpdatePrompt() {
           onClick={async () => {
             if (
               !window.confirm(
-                "Have you saved your work in all open LTC app tabs? Updating will reload them."
+                "Have you saved your work in all open Nigeria LTC app tabs? Updating will reload them."
               )
             ) {
               return;
