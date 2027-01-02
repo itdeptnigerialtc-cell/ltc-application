@@ -1,3 +1,4 @@
+
 export const STEP_TITLES = [
   "Personal information",
   "Church membership & leadership",
@@ -12,44 +13,20 @@ export const REFLECTION_INSTRUCTION =
   "Kindly provide thoughtful and sincere responses to the following questions. Please write in your own words without AI assistance.";
 
 export const REFLECTION_QUESTIONS = [
-  [
-    "gifts_and_talents",
-    "What gifts or talents do you feel God has given you?",
-  ],
-  [
-    "mission_lessons",
-    "What did you learn about yourself during your mission?",
-  ],
-  [
-    "leadership_goals",
-    "What type of leader do you hope to become?",
-  ],
-  [
-    "challenges_to_overcome",
-    "What specific challenges do you hope to overcome during your time at Nigeria LTC?",
-  ],
-  [
-    "current_goals",
-    "What are your current goals for education, employment, or self-reliance?",
-  ],
-  [
-    "efforts_toward_goals",
-    "What efforts have you already made toward achieving these goals?",
-  ],
-  [
-    "motivation",
-    "Why do you want to participate in the Nigeria LTC program?",
-  ],
+  ["gifts_and_talents", "What gifts or talents do you feel God has given you?"],
+  ["mission_lessons", "What did you learn about yourself during your mission?"],
+  ["leadership_goals", "What type of leader do you hope to become?"],
+  ["challenges_to_overcome", "What specific challenges do you hope to overcome during your time at Nigeria LTC?"],
+  ["current_goals", "What are your current goals for education, employment, or self-reliance?"],
+  ["efforts_toward_goals", "What efforts have you already made toward achieving these goals?"],
+  ["motivation", "Why do you want to participate in the Nigeria LTC program?"],
 ];
 
 export const VOCATIONAL_SKILL_OPTIONS = [
   ["barbing_and_dreadlocks", "Barbing and Dreadlocks"],
   ["hairdressing", "Hairdressing"],
   ["fashion_designing", "Fashion Designing"],
-  [
-    "solar_installation_and_maintenance",
-    "Solar Installation and Maintenance",
-  ],
+  ["solar_installation_and_maintenance", "Solar Installation and Maintenance"],
 ];
 
 export const VOCATIONAL_CHOICE_FIELDS = [
@@ -222,10 +199,12 @@ function text(value) {
 }
 
 function validEmail(value) {
+  const email = text(value);
+
   return (
-    typeof value === "string" &&
-    value.length <= 254 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+    email.length > 0 &&
+    email.length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   );
 }
 
@@ -490,8 +469,17 @@ export function validateAdditionalStep(step, answers, today) {
       return "Enter your mission name, Mission President’s name, and the languages you speak.";
     }
 
-    if (!validEmail(mission.mission_president_email)) {
-      return "Enter a valid email address for your Mission President.";
+    // Mission President's email is optional.
+    // Only validate it when the applicant enters an email address.
+    const missionPresidentEmail = text(
+      mission.mission_president_email
+    );
+
+    if (
+      missionPresidentEmail &&
+      !validEmail(missionPresidentEmail)
+    ) {
+      return "Enter a valid email address for your Mission President, or leave the field blank.";
     }
 
     if (

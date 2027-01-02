@@ -537,12 +537,14 @@ function AdmissionsQueue({ section }) {
                               personal={personal}
                               church={church}
                               additional={restoreAdditionalAnswers(
-                                answers
+                              answers
                               )}
                               states={[]}
                               areas={[]}
                               units={[]}
                               readOnly
+                              allowPhotoPreview
+                              allowDocumentPreview
                             />
 
                             {section === "applications" ? (

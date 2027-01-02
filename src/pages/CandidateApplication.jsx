@@ -1,5 +1,11 @@
+
 import { useEffect, useId, useRef, useState } from "react";
-import { normalizePhoneContacts, phoneIssue, validatePersonalContactDetails, validateChurchContacts } from "../lib/applicationContactRules";
+import {
+  normalizePhoneContacts,
+  phoneIssue,
+  validatePersonalContactDetails,
+  validateChurchContacts,
+} from "../lib/applicationContactRules";
 import { Link, useSearchParams } from "react-router-dom";
 
 import ApplicationConfirmation from "../components/application/ApplicationConfirmation";
@@ -152,8 +158,11 @@ function getBirthDateIssue(dateOfBirth, today = getToday()) {
 }
 
 function Field({
-  label, required = false, options,
-  placeholder = "Select an option", ...props
+  label,
+  required = false,
+  options,
+  placeholder = "Select an option",
+  ...props
 }) {
   const hintId = useId();
   const phone = props.type === "tel";
@@ -1550,7 +1559,7 @@ export default function CandidateApplication() {
                   </div>
                 </div>
 
-                {!profile.avatar_url && (
+                {!submission || correctionMode ? (
                   <section
                     className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5"
                     aria-labelledby="required-profile-photo-title"
@@ -1559,33 +1568,93 @@ export default function CandidateApplication() {
                       id="required-profile-photo-title"
                       className="font-semibold text-green-900"
                     >
-                      Profile photo required
+                      Profile photo requirements
                     </h2>
 
                     <p className="mt-2 text-sm leading-7 text-slate-700">
-                      Upload a clear photo of yourself before
-                      submitting your application. Choose a JPG,
-                      PNG, or WebP image no larger than 2 MB.
-                      You can continue completing and saving
-                      your draft without a photo.
+                      Your profile photo must be an actual
+                      photograph of yourself. AI-generated
+                      images, computer-generated portraits,
+                      avatars, and photographs of another
+                      person are not accepted.
                     </p>
 
-                    <button
-                      type="button"
-                      disabled={saving || submitting || uploading}
-                      onClick={() =>
-                        document
-                          .getElementById("application-profile-photo")
-                          ?.click()
-                      }
-                      className={secondaryClass + " mt-4"}
-                    >
-                      {uploading
-                        ? "Wait for uploads to finish..."
-                        : "Upload profile photo"}
-                    </button>
+                    <p className="mt-3 text-sm font-semibold text-green-900">
+                      Please follow these photo guidelines:
+                    </p>
+
+                    <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-700">
+                      <li>
+                        Use a clear, recent photograph of
+                        yourself.
+                      </li>
+                      <li>
+                        Frame the photograph from your head
+                        to your chest or upper torso.
+                      </li>
+                      <li>
+                        Face the camera directly, with your
+                        face clearly visible and in focus.
+                      </li>
+                      <li>
+                        Take the photograph in a well-lit
+                        environment. Avoid dark or blurry
+                        images.
+                      </li>
+                      <li>
+                        Use a simple, uncluttered background
+                        that does not distract from your face.
+                      </li>
+                      <li>
+                        Maintain a natural and professional
+                        appearance, similar to a passport-style
+                        photograph.
+                      </li>
+                      <li>
+                        Do not use heavy filters, face-altering
+                        effects, or edited images that change
+                        your actual appearance.
+                      </li>
+                    </ul>
+
+                    <p className="mt-3 text-sm leading-7 text-slate-700">
+                      Upload a JPG, PNG, or WebP image no
+                      larger than 2 MB. You can continue
+                      completing and saving your draft without
+                      a photo, but a profile photo is required
+                      before you can submit your application.
+                    </p>
+
+                    {!profile.avatar_url && (
+                      <button
+                        type="button"
+                        disabled={
+                          saving ||
+                          submitting ||
+                          uploading
+                        }
+                        onClick={() =>
+                          document
+                            .getElementById(
+                              "application-profile-photo"
+                            )
+                            ?.click()
+                        }
+                        className={secondaryClass + " mt-4"}
+                      >
+                        {uploading
+                          ? "Wait for uploads to finish..."
+                          : "Upload profile photo"}
+                      </button>
+                    )}
+
+                    {profile.avatar_url && (
+                      <p className="mt-4 text-sm font-semibold text-green-800">
+                        A profile photo has been uploaded.
+                      </p>
+                    )}
                   </section>
-                )}
+                ) : null}
 
                 {step === REVIEW_STEP ? (
                   correctionMode ? (
