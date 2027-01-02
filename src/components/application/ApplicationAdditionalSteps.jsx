@@ -1,3 +1,4 @@
+
 import { useEffect, useId, useRef, useState } from "react";
 
 import { supabase } from "../../lib/supabase";
@@ -446,12 +447,13 @@ export default function ApplicationAdditionalSteps({
         />
 
         <Question
-          label="Mission President’s email address"
-          required
+          label="Mission President’s email address (Optional)"
           type="email"
           maxLength={254}
           autoCapitalize="none"
           spellCheck={false}
+          placeholder="Enter email address if available"
+          hint="This field is optional. You may leave it blank and continue with your application. If provided, please ensure the email address is valid."
           {...field(
             "missionary_service",
             "mission_president_email"
@@ -610,7 +612,11 @@ export default function ApplicationAdditionalSteps({
             {VOCATIONAL_CHOICE_FIELDS.map(([key, label]) => (
               <Question
                 key={key}
-                label={key === "vocational_third_choice" ? label + " (optional)" : label}
+                label={
+                  key === "vocational_third_choice"
+                    ? label + " (optional)"
+                    : label
+                }
                 required={key !== "vocational_third_choice"}
                 options={VOCATIONAL_SKILL_OPTIONS.filter(
                   ([value]) =>

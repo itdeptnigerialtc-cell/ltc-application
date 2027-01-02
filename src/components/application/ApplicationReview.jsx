@@ -1,3 +1,4 @@
+
 import { displayPhoneContacts } from "../../lib/applicationContactRules";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -436,14 +437,63 @@ function buildReviewSections({
   ];
 }
 
-function DocumentDownload({ file, kind, label }) {
+function getPreviewMimeType(file, blob) {
+  const declaredType = (
+    file?.mime_type ||
+    blob?.type ||
+    ""
+  ).toLowerCase();
+
+  if (
+    declaredType === "application/pdf" ||
+    declaredType === "image/jpeg" ||
+    declaredType === "image/png"
+  ) {
+    return declaredType;
+  }
+
+  const filename = (
+    file?.file_name ||
+    file?.name ||
+    ""
+  ).toLowerCase();
+
+  if (filename.endsWith(".pdf")) {
+    return "application/pdf";
+  }
+
+  if (
+    filename.endsWith(".jpg") ||
+    filename.endsWith(".jpeg")
+  ) {
+    return "image/jpeg";
+  }
+
+  if (filename.endsWith(".png")) {
+    return "image/png";
+  }
+
+  return "";
+}
+
+function DocumentDownload({
+  file,
+  kind,
+  label,
+  allowPreview = false,
+}) {
   const mountedRef = useRef(false);
   const busyRef = useRef(false);
-  const urlRef = useRef(null);
+  const downloadUrlRef = useRef(null);
+  const previewUrlRef = useRef(null);
   const timerRef = useRef(null);
 
   const [loading, setLoading] = useState(false);
+  const [previewLoading, setPreviewLoading] = useState(false);
   const [error, setError] = useState("");
+  const [previewError, setPreviewError] = useState("");
+  const [previewUrl, setPreviewUrl] = useState("");
+  const [previewMimeType, setPreviewMimeType] = useState("");
 
   useEffect(() => {
     mountedRef.current = true;
@@ -452,11 +502,42 @@ function DocumentDownload({ file, kind, label }) {
       mountedRef.current = false;
       window.clearTimeout(timerRef.current);
 
-      if (urlRef.current) {
-        URL.revokeObjectURL(urlRef.current);
+      if (downloadUrlRef.current) {
+        URL.revokeObjectURL(downloadUrlRef.current);
+      }
+
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!previewUrl) return undefined;
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        closePreview();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [previewUrl]);
+
+  function closePreview() {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+
+    setPreviewUrl("");
+    setPreviewMimeType("");
+    setPreviewError("");
+  }
 
   async function download() {
     if (
@@ -487,7 +568,7 @@ function DocumentDownload({ file, kind, label }) {
       }
 
       const url = URL.createObjectURL(data);
-      urlRef.current = url;
+      downloadUrlRef.current = url;
 
       const link = document.createElement("a");
       link.href = url;
@@ -500,8 +581,8 @@ function DocumentDownload({ file, kind, label }) {
       timerRef.current = window.setTimeout(() => {
         URL.revokeObjectURL(url);
 
-        if (urlRef.current === url) {
-          urlRef.current = null;
+        if (downloadUrlRef.current === url) {
+          downloadUrlRef.current = null;
         }
       }, 1000);
     } catch (err) {
@@ -520,41 +601,208 @@ function DocumentDownload({ file, kind, label }) {
     }
   }
 
+  async function preview() {
+    if (
+      busyRef.current ||
+      !isUploadedDocument(file, kind) ||
+      !allowPreview
+    ) {
+      return;
+    }
+
+    busyRef.current = true;
+    setPreviewLoading(true);
+    setPreviewError("");
+    setError("");
+
+    try {
+      const {
+        data,
+        error: previewDownloadError,
+      } = await supabase.storage
+        .from(DOCUMENT_BUCKET)
+        .download(file.path);
+
+      if (previewDownloadError) {
+        throw previewDownloadError;
+      }
+
+      if (!mountedRef.current) {
+        return;
+      }
+
+      const mimeType = getPreviewMimeType(file, data);
+
+      if (
+        mimeType !== "application/pdf" &&
+        mimeType !== "image/jpeg" &&
+        mimeType !== "image/png"
+      ) {
+        throw new Error(
+          "Preview is available for PDF, JPG, and PNG documents only. Please use the Download button for this file."
+        );
+      }
+
+      const url = URL.createObjectURL(data);
+      previewUrlRef.current = url;
+
+      setPreviewMimeType(mimeType);
+      setPreviewUrl(url);
+    } catch (err) {
+      if (mountedRef.current) {
+        setPreviewError(
+          err?.message ||
+            "Unable to preview this document. Please try again or download it."
+        );
+      }
+    } finally {
+      busyRef.current = false;
+
+      if (mountedRef.current) {
+        setPreviewLoading(false);
+      }
+    }
+  }
+
   if (!isUploadedDocument(file, kind)) {
     return <span>Not provided</span>;
   }
 
   return (
-    <div className="space-y-2">
-      <p className="break-words">{file.file_name}</p>
+    <>
+      <div className="space-y-2">
+        <p className="break-words">{file.file_name}</p>
 
-      <button
-        type="button"
-        disabled={loading}
-        onClick={download}
-        aria-label={`Download ${label}`}
-        aria-busy={loading}
-        className="rounded-full border border-green-200 bg-green-50 px-4 py-2 text-sm font-semibold text-green-900 hover:bg-green-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 focus-visible:ring-offset-2 disabled:opacity-60"
-      >
-        {loading
-          ? "Preparing document..."
-          : "Download document"}
-      </button>
+        <div className="flex flex-wrap gap-2">
+          {allowPreview && (
+            <button
+              type="button"
+              disabled={previewLoading || loading}
+              onClick={preview}
+              aria-label={`Preview ${label}`}
+              aria-busy={previewLoading}
+              className="rounded-full border border-green-800 bg-green-900 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {previewLoading
+                ? "Preparing preview..."
+                : "Preview document"}
+            </button>
+          )}
 
-      {error && (
-        <p
-          role="alert"
-          className="text-sm leading-6 text-red-700"
+          <button
+            type="button"
+            disabled={loading || previewLoading}
+            onClick={download}
+            aria-label={`Download ${label}`}
+            aria-busy={loading}
+            className="rounded-full border border-green-200 bg-green-50 px-4 py-2 text-sm font-semibold text-green-900 hover:bg-green-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading
+              ? "Preparing document..."
+              : "Download document"}
+          </button>
+        </div>
+
+        {error && (
+          <p
+            role="alert"
+            className="text-sm leading-6 text-red-700"
+          >
+            {error}
+          </p>
+        )}
+
+        {previewError && (
+          <p
+            role="alert"
+            className="text-sm leading-6 text-red-700"
+          >
+            {previewError}
+          </p>
+        )}
+      </div>
+
+      {previewUrl && (
+        <div
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/80 p-3 sm:p-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              closePreview();
+            }
+          }}
         >
-          {error}
-        </p>
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`document-preview-${kind}`}
+            className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+          >
+            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 px-4 py-3 sm:px-6">
+              <div className="min-w-0">
+                <h2
+                  id={`document-preview-${kind}`}
+                  className="font-semibold text-green-950"
+                >
+                  Document preview
+                </h2>
+
+                <p className="truncate text-xs text-slate-500">
+                  {file.file_name}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={closePreview}
+                aria-label="Close document preview"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-2xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-auto bg-slate-100 p-2 sm:p-4">
+              {previewMimeType === "application/pdf" ? (
+                <iframe
+                  src={previewUrl}
+                  title={`Preview of ${file.file_name}`}
+                  className="h-[75vh] min-h-[400px] w-full rounded-lg border border-slate-200 bg-white"
+                />
+              ) : (
+                <div className="flex min-h-[50vh] items-center justify-center">
+                  <img
+                    src={previewUrl}
+                    alt={`Preview of ${file.file_name}`}
+                    className="max-h-[78vh] max-w-full rounded-lg object-contain"
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 sm:px-6">
+              <p className="text-xs text-slate-500">
+                If the PDF does not display in your browser, use Download document.
+              </p>
+
+              <button
+                type="button"
+                onClick={closePreview}
+                className="rounded-full bg-green-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800 focus-visible:ring-offset-2"
+              >
+                Close preview
+              </button>
+            </div>
+          </section>
+        </div>
       )}
-    </div>
+    </>
   );
 }
 
 export default function ApplicationReview({
   submissionId,
+  allowPhotoPreview = false,
+  allowDocumentPreview = false,
   personal = {},
   church = {},
   additional = {},
@@ -727,6 +975,9 @@ export default function ApplicationReview({
                             file={row.file}
                             kind={row.kind}
                             label={row.label}
+                            allowPreview={
+                              readOnly && allowDocumentPreview
+                            }
                           />
                         ) : row.type === "video" &&
                           isValidVideoUrl(row.value) ? (
@@ -757,6 +1008,7 @@ export default function ApplicationReview({
                   <CandidatePhoto
                     submissionId={submissionId}
                     name={personal.full_name || "Candidate"}
+                    previewable={allowPhotoPreview}
                   />
                 </div>
               )}
