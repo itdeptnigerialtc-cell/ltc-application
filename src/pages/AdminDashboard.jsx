@@ -320,7 +320,7 @@ function AdmissionsQueue({ section }) {
       </header>
 
       <div className="flex min-h-[calc(100dvh-88px)] flex-col lg:flex-row">
-        <AdmissionsSidebar />
+        <AdmissionsSidebar canManageDirectory={profile?.role === "ltc_admin"} />
 
         <main className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
           <div className="flex flex-wrap items-start justify-between gap-5">

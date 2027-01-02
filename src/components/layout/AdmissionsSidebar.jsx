@@ -19,11 +19,18 @@ const navigation = [
     to: "/admin/admitted",
   },
   { label: "Endorsements", icon: "endorsements" },
+   {
+    label: "Church Directory",
+    icon: "directory",
+    to: "/admin/church-directory",
+  },
   { label: "Admission History", icon: "history" },
 ];
 
 function MenuIcon({ name }) {
   const paths = {
+    directory:
+      "M3 21h18 M5 21V7l7-4 7 4v14 M9 21v-6h6v6 M9 9h.01 M15 9h.01",
     overview:
       "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
     applications:
@@ -54,7 +61,7 @@ function MenuIcon({ name }) {
   );
 }
 
-export default function AdmissionsSidebar() {
+export default function AdmissionsSidebar({ canManageDirectory = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
 
@@ -92,7 +99,7 @@ export default function AdmissionsSidebar() {
           } mt-6 lg:block`}
         >
           <ul className="space-y-2">
-            {navigation.map((item) => (
+            {navigation.filter((item) => item.icon !== "directory" || canManageDirectory).map((item) => (
               <li key={item.label}>
                 {item.to ? (
                   <NavLink

@@ -1,3 +1,4 @@
+import ChurchDirectoryPage from "../pages/ChurchDirectoryPage";
 
 import { Link, Route, Routes } from "react-router-dom";
 
@@ -40,6 +41,12 @@ export default function AppRoutes() {
       />
 
       <Route element={<ProtectedRoute />}>
+        <Route element={<RoleRoute allowedRoles={["ltc_admin"]} />}>
+          <Route
+            path="/admin/church-directory"
+            element={<ChurchDirectoryPage />}
+          />
+        </Route>
         <Route
           element={
             <RoleRoute allowedRoles={["candidate"]} />
